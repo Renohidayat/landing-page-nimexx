@@ -32,12 +32,12 @@ export const shots = {
 };
 
 export const features = [
-  { icon: 'play', title: 'Streaming HD, anti buffering', text: 'Kualitas sampai 1080p dengan multi-server. Intro dilewati otomatis, langsung ke cerita.', src: shots.player },
-  { icon: 'users', title: 'Nonton bareng teman', text: 'Buat room, bagikan kode, dan tonton sinkron sambil ngobrol di chat langsung.', src: shots.nobar },
-  { icon: 'cast', title: 'Layar lebar TV & PC', text: 'Scan QR, Chromecast, atau Miracast — lanjutkan episode di layar yang lebih besar.', src: shots.cast },
-  { icon: 'trophy', title: 'Rank & koleksi trophy', text: 'Setiap episode yang kamu tonton menambah EXP. Naikkan level dan buka lencana eksklusif.', src: shots.rank },
-  { icon: 'grid', title: 'Sinopsis & daftar episode', text: 'Informasi lengkap tiap judul, urutan episode rapi, dan status tayang yang jelas.', src: shots.detail },
-  { icon: 'download', title: 'Offline tanpa kuota', text: 'Unduh episode favorit, simpan di Koleksi, dan tonton di mana saja tanpa sinyal.', src: shots.offline },
+  { icon: 'play', title: 'Streaming HD, anti buffering', text: 'Kualitas sampai 1080p dengan multi-server. Intro dilewati otomatis, langsung ke cerita.', src: '/banner/card-1.jpg' },
+  { icon: 'users', title: 'Nonton bareng teman', text: 'Buat room, bagikan kode, dan tonton sinkron sambil ngobrol di chat langsung.', src: '/banner/card-6.jpg' },
+  { icon: 'cast', title: 'Layar lebar TV & PC', text: 'Scan QR, Chromecast, atau Miracast — lanjutkan episode di layar yang lebih besar.', src: '/banner/card-7.jpg' },
+  { icon: 'trophy', title: 'Rank & koleksi trophy', text: 'Setiap episode yang kamu tonton menambah EXP. Naikkan level dan buka lencana eksklusif.', src: '/banner/card-8.jpg' },
+  { icon: 'grid', title: 'Sinopsis & daftar episode', text: 'Informasi lengkap tiap judul, urutan episode rapi, dan status tayang yang jelas.', src: '/banner/card-2.jpg' },
+  { icon: 'download', title: 'Offline tanpa kuota', text: 'Unduh episode favorit, simpan di Koleksi, dan tonton di mana saja tanpa sinyal.', src: '/banner/card-9.jpg' },
 ] as const;
 
 export const genres = [

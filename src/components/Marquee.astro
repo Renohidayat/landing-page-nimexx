@@ -1,30 +1,19 @@
 ---
-import Icon from './Icon.astro';
 import { posters } from '../data/site';
 const words = ['Sub Indo', '1080p', 'Nobar', 'Offline', 'Skip Intro', 'Cast ke TV'];
-const drops = ['play', 'star', 'heart', 'zap', 'film', 'sword', 'users', 'cast', 'trophy', 'wifi', 'bell'] as const;
 ---
-<section class="mx-auto max-w-[1440px] px-5 md:px-10" aria-label="Keunggulan NimeXx">
-  <div data-drop-zone class="relative h-[260px] overflow-hidden rounded-[22px] bg-red md:h-[320px] md:rounded-[28px]">
-    <div class="pt-6 md:pt-8">
-      <div data-marquee class="flex w-max items-center">
-        {[0, 1].map((k) => (
-          <div class="flex items-center gap-5 pr-5 md:gap-7 md:pr-7" aria-hidden={k === 1 ? 'true' : undefined}>
-            {words.map((w, i) => (
-              <>
-                <span class="whitespace-nowrap text-[clamp(2rem,4.6vw,3.8rem)] font-medium tracking-[-0.045em] text-ink">{w}</span>
-                <img src={posters[i % posters.length].src} alt="" aria-hidden="true" loading="lazy" decoding="async" class="h-[clamp(1.8rem,3.8vw,3rem)] w-[clamp(1.4rem,2.8vw,2.2rem)] rounded-md object-cover" />
-              </>
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
-    <div class="absolute inset-x-0 bottom-0 h-[55%]" aria-hidden="true">
-      {drops.map((d, i) => (
-        <span data-drop class={`absolute bottom-3 grid size-11 place-items-center rounded-full border-[1.5px] border-ink text-ink md:size-14 ${i > 7 ? 'hidden md:grid' : ''}`} style={`left:${4 + i * (88 / drops.length)}%;${i % 3 === 1 ? 'bottom:3.6rem' : ''}`}>
-          <Icon name={d} size={20} />
-        </span>
+<section class="relative overflow-hidden bg-ink py-10" aria-label="Keunggulan NimeXx">
+  <div class="-rotate-2 scale-[1.03] bg-red py-5 md:py-7">
+    <div data-marquee class="flex w-max items-center">
+      {[0, 1].map((k) => (
+        <div class="flex items-center gap-8 pr-8 md:gap-12 md:pr-12" aria-hidden={k === 1 ? 'true' : undefined}>
+          {words.map((w, i) => (
+            <>
+              <span class="whitespace-nowrap text-[clamp(2rem,6vw,4.5rem)] font-semibold tracking-[-0.04em] text-paper">{w}</span>
+              <img src={posters[i % posters.length].src} alt="" aria-hidden="true" loading="lazy" decoding="async" class="h-[clamp(2rem,5vw,3.6rem)] w-[clamp(2rem,5vw,3.6rem)] rounded-full border-2 border-paper object-cover" />
+            </>
+          ))}
+        </div>
       ))}
     </div>
   </div>
