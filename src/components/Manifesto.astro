@@ -1,0 +1,19 @@
+---
+import { posters, shots } from '../data/site';
+const pill = (src: string) => `<span class="inline-img mx-[0.12em] inline-block h-[0.82em] w-[1.5em] translate-y-[0.1em] overflow-hidden rounded-[0.3em] align-baseline"><img src="${src}" alt="" loading="lazy" decoding="async" class="h-full w-full object-cover"/></span>`;
+const html = `Entah kamu penonton santai yang menunggu episode mingguan ${pill(posters[2].src)} / atau wibu garis keras yang marathon semalaman ${pill(posters[5].src)} — <span class="text-red">NimeXx</span> menyambungkanmu ke dunia anime ${pill(posters[0].src)} tanpa jeda dan tanpa ribet.`;
+const stack = [shots.katalog, posters[6].src, shots.rank, posters[1].src, shots.nobar];
+---
+<section data-manifesto class="relative h-[100svh] overflow-hidden" aria-label="Tentang NimeXx">
+  <div class="absolute inset-0 grid place-items-center px-5">
+    <p data-words class="relative mx-auto max-w-[24ch] text-center text-[clamp(1.55rem,3.3vw,3rem)] font-medium leading-[1.2] tracking-[-0.035em] md:max-w-[30ch]" set:html={html} />
+  </div>
+  <span class="bubble bubble-ink left-[8%] top-[24%] md:left-[18%] md:top-[30%]" data-bob="-1">@alcan</span>
+  <span class="bubble bubble-tr right-[8%] top-[22%] md:right-[18%] md:top-[30%]" data-bob="1">@andre</span>
+
+  <div data-stack class="pointer-events-none absolute left-1/2 top-1/2 z-10" aria-hidden="true">
+    {stack.map((src, i) => (
+      <img src={src} alt="" loading="lazy" decoding="async" data-stack-card class="lift absolute aspect-[3/4] w-[clamp(96px,11vw,170px)] -translate-x-1/2 -translate-y-1/2 rounded-[14px] object-cover object-top" style={`rotate:${(i - 2) * 5}deg;z-index:${i}`} />
+    ))}
+  </div>
+</section>

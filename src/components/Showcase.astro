@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+import { shots } from '../data/site';
+const cards = [
+  { src: shots.hero, alt: 'Beranda NimeXx: Nonton Anime Sub Indo', tag: '@shinobi99' },
+  { src: shots.player, alt: 'Pemutar Streaming HD anti buffering' },
+  { src: shots.detail, alt: 'Sinopsis lengkap dan daftar episode', tag: '@nanami', ink: true },
+  { src: shots.rank, alt: 'Naikkan rank dan koleksi trophy' },
+  { src: shots.cast, alt: 'Tonton di layar lebar TV dan PC' },
+];
+---
+<section data-showcase class="relative overflow-hidden md:h-screen" aria-labelledby="showcase-title">
+  <div class="mx-auto grid h-full max-w-[1440px] items-center gap-10 px-5 py-20 md:grid-cols-[0.85fr_1.15fr] md:px-10 md:py-0">
+    <div class="relative z-10">
+      <p class="eyebrow mb-4 text-red">Satu aplikasi</p>
+      <h2 id="showcase-title" data-split class="display max-w-[13ch] text-[clamp(2.2rem,4.4vw,4rem)]">
+        Streaming, unduh, <span class="text-red">& nobar di satu</span> genggaman.
+      </h2>
+      <p data-fade class="mt-6 max-w-[34ch] text-sm leading-relaxed text-muted">
+        Dari episode yang baru tayang hari ini sampai seri klasik puluhan episode — semuanya tertata, cepat dibuka, dan siap ditonton kapan pun.
+      </p>
+      <div data-fade class="mt-7 flex items-center gap-5">
+        <a href="#download" class="rounded-full bg-ink px-5 py-2.5 text-[13px] font-medium text-paper transition-transform hover:scale-[1.03]">Coba sekarang</a>
+        <a href="#fitur" class="group flex items-center gap-1 text-[13px] text-muted transition-colors hover:text-ink">Semua fitur <Icon name="arrow" size={13} class="transition-transform group-hover:rotate-45" /></a>
+      </div>
+    </div>
+
+    <div data-showcase-track class="relative h-[min(118vw,520px)] md:h-[min(70vh,620px)]">
+      {cards.map((c, i) => (
+        <figure
+          data-showcase-card
+          class="absolute w-[42vw] max-w-[230px] md:w-[clamp(160px,14.5vw,240px)]"
+          style={`left:${i * 15}%;top:${i * 11}%;z-index:${i + 1}`}
+        >
+          <img src={c.src} alt={c.alt} width="369" height="660" loading="lazy" decoding="async" class="lift aspect-[3/4] w-full rounded-[14px] object-cover object-top md:rounded-[18px]" />
+          {c.tag && <span class={`bubble -top-3 left-3 ${c.ink ? 'bubble-ink' : ''}`} data-bob={i % 2 ? 1 : -1}>{c.tag}</span>}
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

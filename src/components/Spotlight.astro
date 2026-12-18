@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+import { posters, shots } from '../data/site';
+const fill = [posters[1].src, shots.player, posters[3].src, shots.cast, posters[6].src, shots.detail, posters[2].src, shots.offline, posters[4].src, shots.rank, posters[0].src, shots.katalog, posters[1].src, shots.nobar];
+// 5 x 3 grid on desktop; centre cell (index 7) is the spotlight
+const cells = Array.from({ length: 15 }, (_, i) => i);
+---
+<section data-spot class="relative h-[100svh] overflow-hidden" aria-label="Anime terpopuler minggu ini">
+  <div class="absolute inset-0 grid place-items-center">
+    <div class="grid grid-cols-3 gap-3 md:grid-cols-5 md:gap-5">
+      {cells.map((i) => {
+        const col = i % 5;
+        const mobileHidden = col === 0 || col === 4;
+        if (i === 7) {
+          return (
+            <figure data-spot-hero class="relative z-10 aspect-[4/5] w-[28vw] max-w-[190px] overflow-hidden rounded-[16px] bg-red md:w-[13vw]">
+              <img src={posters[5].src} alt="Poster anime Raja Iblis Pensiun" width="560" height="840" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover object-top" />
+              <span class="absolute right-2 top-2 flex items-center gap-1 rounded-full bg-paper px-2 py-1 text-[8px] font-bold text-ink"><Icon name="heart" size={8} class="text-red" /> 12rb</span>
+              <span class="bubble left-2 top-[34%] !text-[8px]">#1 Trending</span>
+              <figcaption class="absolute inset-x-2 bottom-2 flex items-center gap-1.5 rounded-[10px] bg-ink/70 p-1.5 text-paper backdrop-blur">
+                <img src="/icon.svg" alt="" width="16" height="16" class="size-4 rounded" />
+                <span class="flex min-w-0 flex-col leading-tight">
+                  <span class="truncate text-[8px] font-semibold">Raja Iblis Pensiun</span>
+                  <span class="text-[7px] text-paper/70">Isekai · 25 Eps</span>
+                </span>
+              </figcaption>
+            </figure>
+          );
+        }
+        return (
+          <img
+            data-spot-tile
+            data-col={col - 2}
+            data-row={Math.floor(i / 5) - 1}
+            src={fill[i % fill.length]}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            class={`lift aspect-[4/5] w-[28vw] max-w-[190px] rounded-[16px] object-cover object-top md:w-[13vw] ${mobileHidden ? 'hidden md:block' : ''}`}
+          />
+        );
+      })}
+    </div>
+  </div>
+</section>

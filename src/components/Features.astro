@@ -1,0 +1,65 @@
+---
+import Icon from './Icon.astro';
+import { features } from '../data/site';
+const scatter = [
+  'left-[18%] top-0', 'left-0 top-[34%]', 'left-[24%] top-[42%]',
+  'left-[52%] top-[52%]', 'left-[70%] top-[18%]', 'left-[8%] top-[80%]',
+];
+---
+<section id="fitur" class="relative py-24 md:py-32" aria-labelledby="fitur-title" data-features>
+  <div class="mx-auto grid max-w-[1440px] gap-12 px-5 md:grid-cols-[0.8fr_1.2fr] md:gap-16 md:px-10">
+    <div class="flex flex-col">
+      <Icon name="sparkle" size={14} class="mb-5 text-red" />
+      <h2 id="fitur-title" data-split class="display max-w-[11ch] text-[clamp(2.2rem,4.4vw,4rem)]">
+        Setiap episode <span class="text-muted">punya ceritanya.</span>
+      </h2>
+
+      <div class="mt-6 min-h-[92px] max-w-[36ch]" aria-live="polite">
+        {features.map((f, i) => (
+          <div data-feature-detail={i} class={i === 0 ? '' : 'hidden'}>
+            <p class="text-sm font-semibold">{f.title}</p>
+            <p class="mt-1 text-sm leading-relaxed text-muted">{f.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="relative mt-8 flex flex-wrap gap-2 md:mt-14 md:block md:h-[170px] md:w-[300px]" role="group" aria-label="Pilih fitur">
+        {features.map((f, i) => (
+          <button
+            type="button"
+            data-feature-btn={i}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            aria-label={f.title}
+            class={`feat-btn grid size-11 place-items-center rounded-full text-ink transition-[color,background-color,scale] duration-300 hover:bg-paper aria-pressed:bg-red aria-pressed:text-paper md:absolute ${scatter[i]}`}
+            data-bob={i % 2 ? 1 : -1}
+          >
+            <Icon name={f.icon} size={20} />
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div>
+      <div class="flex items-end justify-between">
+        <span class="folder-tab flex h-10 w-[58%] items-center bg-ink pl-4 text-xs font-medium text-paper md:w-[46%]">Fitur NimeXx</span>
+        <span class="mb-2 flex items-center gap-1.5 rounded-full bg-paper px-3 py-1 text-[10px] font-semibold"><span class="size-1.5 rounded-full bg-red"></span>6 fitur</span>
+      </div>
+      <ul data-feature-grid class="grid grid-cols-3 gap-2 rounded-b-[18px] rounded-tr-[18px] bg-ink p-2 md:gap-3 md:p-3">
+        {features.map((f, i) => (
+          <li data-feature-tile>
+            <button
+              type="button"
+              data-feature-btn={i}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              class="group relative block w-full overflow-hidden rounded-[10px] text-left outline-offset-2 md:rounded-[14px]"
+            >
+              <img src={f.src} alt={`Tampilan fitur ${f.title}`} width="369" height="660" loading="lazy" decoding="async" class="aspect-[3/4] w-full object-cover object-top transition-[scale,opacity] duration-700 group-hover:scale-105 group-aria-pressed:opacity-100 md:opacity-80" />
+              <span class="pointer-events-none absolute inset-0 rounded-[inherit] ring-2 ring-inset ring-transparent transition-colors group-aria-pressed:ring-paper"></span>
+              <span class="sr-only">{f.title}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

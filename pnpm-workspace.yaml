@@ -1,0 +1,6 @@
+pmOnFail: ignore
+
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+  - '@tailwindcss/oxide'

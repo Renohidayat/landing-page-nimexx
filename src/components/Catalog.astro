@@ -1,0 +1,82 @@
+---
+import Icon from './Icon.astro';
+import { posters, shots } from '../data/site';
+
+const pool = [...posters.map((p) => p.src), shots.hero, shots.katalog, shots.nobar, shots.rank, shots.cast, shots.detail];
+const focus = ['50% 20%', '50% 40%', '30% 30%', '70% 25%', '50% 60%'];
+const band = (seed: number) =>
+  Array.from({ length: 16 }, (_, i) => {
+    const n = i * 7 + seed * 13;
+    return {
+      src: pool[n % pool.length],
+      pos: focus[n % focus.length],
+      left: (i / 16) * 100 + ((n * 17) % 5) - 2,
+      top: ((n * 29) % 60),
+      size: 46 + ((n * 11) % 4) * 9,
+      speed: (((n * 3) % 5) - 2) * 0.08,
+      desk: i % 2 === 1,
+    };
+  });
+const bands = [band(1), band(4)];
+---
+<section id="katalog" aria-labelledby="katalog-title">
+  <div data-crowd class="relative flex min-h-[100svh] flex-col justify-between overflow-hidden py-10">
+    {bands.map((tiles, b) => (
+      <div data-crowd-band={b} class="relative h-[26svh] w-[120%] -translate-x-[8%] md:h-[30vh]" aria-hidden="true">
+        {tiles.map((t) => (
+          <img
+            data-crowd-tile
+            data-speed={t.speed}
+            src={t.src}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            class={`lift absolute aspect-square rounded-[12px] object-cover md:rounded-[14px] ${t.desk ? 'hidden md:block' : ''}`}
+            style={`left:${t.left.toFixed(1)}%;top:${b ? t.top : 60 - t.top}%;width:clamp(${t.size - 8}px,${(t.size / 14).toFixed(1)}vw,${t.size + 22}px);object-position:${t.pos}`}
+          />
+        ))}
+      </div>
+    ))}
+    <div class="absolute inset-0 grid place-items-center px-6">
+      <div class="text-center">
+        <Icon name="sparkle" size={14} class="mx-auto mb-4 text-red" />
+        <h2 id="katalog-title" data-split class="display mx-auto max-w-[13ch] text-[clamp(2.2rem,4.4vw,4rem)]">
+          Temukan anime-mu <span class="text-muted">di antara 37+ genre.</span>
+        </h2>
+        <p data-fade class="mx-auto mt-4 max-w-[34ch] text-xs leading-relaxed text-muted md:text-sm">Jadwal rilis harian, daftar A–Z, dan filter genre yang bikin pencarian judul cuma butuh beberapa detik.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-24">
+    <div class="grid gap-8 md:grid-cols-[300px_1fr] md:gap-10">
+      <div class="flex flex-col">
+        <p class="eyebrow mb-4 text-ink">Musim ini · <span class="text-red">terpopuler</span></p>
+        <h3 data-split class="display max-w-[9ch] text-[clamp(2.2rem,4vw,3.6rem)]">Lagi rame ditonton.</h3>
+        <p data-fade class="mt-4 max-w-[30ch] text-xs leading-relaxed text-muted">Judul yang paling banyak diputar minggu ini, lengkap dengan Sub Indo dan episode terbaru.</p>
+        <div class="mt-6 flex gap-2 md:mt-auto">
+          <button type="button" data-rail-prev class="grid size-10 place-items-center rounded-full bg-paper text-ink transition-transform hover:scale-105" aria-label="Geser ke kiri"><Icon name="left" size={16} /></button>
+          <button type="button" data-rail-next class="grid size-10 place-items-center rounded-full bg-ink text-paper transition-transform hover:scale-105" aria-label="Geser ke kanan"><Icon name="right" size={16} /></button>
+        </div>
+      </div>
+
+      <div class="min-w-0">
+        <div class="mb-4 hidden justify-end md:flex">
+          <a href="#download" class="rounded-full bg-red px-4 py-1.5 text-[12px] font-semibold text-paper transition-transform hover:scale-105">Tonton di aplikasi</a>
+        </div>
+        <ul data-rail class="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 md:mx-0 md:gap-4 md:scroll-px-0 md:px-0">
+          {posters.map((p) => (
+            <li data-rail-item class="group w-[58vw] max-w-[240px] shrink-0 snap-start md:w-[22%]">
+              <div class="overflow-hidden rounded-[14px]">
+                <img src={p.src} alt={`Poster anime ${p.title}`} width="560" height="840" loading="lazy" decoding="async" class="aspect-square w-full object-cover transition-[scale] duration-700 group-hover:scale-105" />
+              </div>
+              <p class="mt-3 truncate text-[13px] font-semibold">{p.title}</p>
+              <p class="text-xs text-muted">{p.genre} · {p.eps}</p>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-6 h-px w-full bg-ink/10"><div data-rail-bar class="h-[2px] w-1/4 -translate-y-px bg-ink transition-[translate] duration-300"></div></div>
+      </div>
+    </div>
+  </div>
+</section>

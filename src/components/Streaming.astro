@@ -1,0 +1,64 @@
+---
+import Icon from './Icon.astro';
+import { posters, genres } from '../data/site';
+---
+<section id="streaming" class="relative overflow-hidden pt-20 md:pt-28" aria-labelledby="streaming-title">
+  <div class="mx-auto max-w-[1440px] px-5 md:px-10">
+    <img data-speed="-0.25" src={posters[4].src} alt="" aria-hidden="true" loading="lazy" decoding="async" class="lift absolute -right-6 top-6 hidden w-36 rotate-[8deg] rounded-[16px] object-cover md:block" />
+
+    <div class="relative mb-8 md:mb-10">
+      <p class="eyebrow mb-4 flex items-center gap-2 text-muted"><span class="size-1.5 rounded-full bg-red"></span> Kualitas streaming</p>
+      <h2 id="streaming-title" data-split class="display max-w-[12ch] text-[clamp(2.2rem,4.4vw,4rem)]">
+        Pengalaman nonton tanpa jeda.
+      </h2>
+      <span class="bubble bubble-ink bubble-pop right-[4%] top-full mt-2 md:right-[28%] md:top-auto md:bottom-2 md:mt-0" data-bob="1"><Icon name="users" size={11} /> 4 teman lagi nobar</span>
+    </div>
+
+    <div data-stream class="relative">
+      <div data-stream-media class="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-red sm:aspect-[16/8] md:rounded-[28px]" style="clip-path:inset(4% 6% round 28px)">
+        <img data-stream-img src="/img/banner-pedang-senja.webp" alt="Adegan anime Pedang Senja diputar di NimeXx" width="1600" height="900" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full scale-125 object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent"></div>
+
+        <div class="absolute left-4 top-4 flex flex-col gap-1.5 md:left-6 md:top-6" aria-label="Pilihan kualitas">
+          <span class="grid h-8 w-10 place-items-center rounded-lg bg-paper text-[10px] font-bold text-ink">1080</span>
+          <span class="grid h-8 w-10 place-items-center rounded-lg bg-ink text-[10px] font-bold text-paper/70">720</span>
+        </div>
+        <span class="absolute right-4 top-4 rounded-full bg-paper/90 px-3 py-1 text-[10px] font-semibold text-ink md:right-6 md:top-6">Sub Indo · Server 1</span>
+
+        <div class="absolute inset-x-0 bottom-0 flex flex-col gap-4 p-4 text-paper md:p-6">
+          <div class="flex items-end justify-between gap-4">
+            <div>
+              <p class="text-xs text-paper/70">Episode 7 · Janji di Atas Atap</p>
+              <p class="text-2xl font-medium tracking-[-0.03em] md:text-4xl">Pedang Senja</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" class="grid size-9 place-items-center rounded-full bg-paper text-ink" aria-label="Episode sebelumnya"><Icon name="left" size={15} /></button>
+              <button type="button" class="grid size-9 place-items-center rounded-full bg-paper text-ink" aria-label="Episode berikutnya"><Icon name="right" size={15} /></button>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 text-[11px] text-paper/70">
+            <span class="flex items-center gap-1.5 rounded-full bg-paper px-3 py-1.5 font-semibold text-ink"><Icon name="play" size={10} /> Tonton</span>
+            <span>08:42</span>
+            <div class="h-1 flex-1 overflow-hidden rounded-full bg-paper/25"><div data-stream-progress class="h-full origin-left scale-x-[0.1] rounded-full bg-red"></div></div>
+            <span class="hidden sm:inline">23:40</span>
+            <span class="flex items-center gap-1 rounded-full border border-paper/40 px-3 py-1.5 font-semibold text-paper"><Icon name="skip" size={10} /> Lewati intro</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-20 md:mt-28">
+      <h3 data-split class="display text-[clamp(1.6rem,2.6vw,2.4rem)]">Semua genre, <span class="text-muted">satu tempat.</span></h3>
+      <p data-fade class="mt-2 max-w-[44ch] text-xs leading-relaxed text-muted">Player cepat yang mengingat menit terakhirmu, melewati intro, dan menyesuaikan kualitas dengan jaringan — untuk 37+ genre.</p>
+    </div>
+  </div>
+  <div class="fade-x mt-8 overflow-hidden pb-4" aria-label="Genre yang tersedia">
+    <ul data-genre-marquee class="flex w-max items-center">
+      {[0, 1].map((k) => genres.map((g) => (
+        <li aria-hidden={k === 1 ? 'true' : undefined} class="flex items-center gap-2 px-6 text-sm font-medium text-muted/70 md:px-9 md:text-base">
+          <Icon name="sparkle" size={12} class="text-red" /> {g}
+        </li>
+      )))}
+    </ul>
+  </div>
+</section>
