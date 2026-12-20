@@ -1,0 +1,22 @@
+{
+  "name": "Nimexx",
+  "short_name": "Nimexx",
+  "description": "Aplikasi nonton anime Sub Indo untuk Android dan iOS dengan streaming 1080p, nobar, cast ke TV, dan mode offline.",
+  "lang": "id",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f4f2",
+  "theme_color": "#f4f4f2",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo-nimexx.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Icon from '../../components/Icon.astro';
+import { guides, type Guide } from '../../data/guides';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return guides.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide },
+  }));
+}
+
+interface Props {
+  guide: Guide;
+}
+
+const { guide } = Astro.props;
+const others = guides.filter((g) => g.slug !== guide.slug);
+const breadcrumbs = [
+  { name: 'Beranda', url: '/' },
+  { name: 'Panduan', url: '/panduan/' },
+  { name: guide.title, url: `/panduan/${guide.slug}/` },
+];
+const cols = [
+  { h: 'Jelajahi', links: [['/#fitur', 'Fitur'], ['/panduan/', 'Semua panduan'], ['/ios', 'Panduan iOS']] },
+  { h: 'Aplikasi', links: [[site.apkUrl, 'Download APK'], ['/#download', 'Info versi'], ['/#faq', 'FAQ']] },
+];
+---
+<Base
+  title={guide.seoTitle}
+  description={guide.description}
+  home={false}
+  type="article"
+  ogAlt={guide.title}
+  breadcrumbs={breadcrumbs}
+  article={{
+    headline: guide.title,
+    description: guide.description,
+    datePublished: guide.datePublished,
+    dateModified: guide.dateModified,
+  }}
+>
+  <Nav />
+
+  <main class="mx-auto max-w-[760px] px-5 pb-24 pt-28 md:px-10 md:pb-32 md:pt-36">
+    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-muted">
+      <a href="/" class="transition-colors hover:text-ink">Beranda</a>
+      <span aria-hidden="true">/</span>
+      <a href="/panduan/" class="transition-colors hover:text-ink">Panduan</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-ink/80">{guide.category}</span>
+    </nav>
+
+    <article class="mt-6">
+      <p class="eyebrow text-muted">{guide.category} · {guide.readTime}</p>
+      <h1 data-split data-split-now class="display mt-3 text-[clamp(2.2rem,5vw,3.8rem)]">
+        {guide.title}
+      </h1>
+      <p data-fade class="mt-5 text-base leading-relaxed text-ink/80 md:text-lg">
+        {guide.lead}
+      </p>
+
+      <div class="mt-10 border-t border-ink/10">
+        {guide.sections.map((section) => (
+          <section data-fade class="border-b border-ink/10 py-8 md:py-10">
+            <h2 class="text-xl font-medium tracking-[-0.025em] md:text-2xl">{section.heading}</h2>
+            {section.body.map((p) => (
+              <p class="mt-3 text-sm leading-relaxed text-muted md:text-[15px]">{p}</p>
+            ))}
+            {section.steps && (
+              <ol class="mt-5 space-y-3 border-t border-ink/10 pt-5">
+                {section.steps.map((step, i) => (
+                  <li class="flex gap-4 text-sm leading-relaxed text-ink/85 md:text-[15px]">
+                    <span class="pt-0.5 text-xs font-semibold tabular-nums text-red">0{i + 1}</span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </section>
+        ))}
+      </div>
+
+      <div data-fade class="mt-10 flex flex-wrap items-center gap-4">
+        <a
+          href={guide.cta.href}
+          data-track={guide.cta.track}
+          data-track-loc={`guide_${guide.slug}`}
+          class="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-[13px] font-medium text-paper transition-transform hover:scale-[1.03] active:scale-95"
+        >
+          {guide.cta.label} <Icon name="arrow" size={13} />
+        </a>
+        <a href="/panduan/" class="text-xs text-muted underline decoration-ink/20 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink">
+          Lihat panduan lain
+        </a>
+      </div>
+    </article>
+
+    {others.length > 0 && (
+      <section class="mt-20 border-t border-ink/10 pt-10" aria-labelledby="related-title">
+        <h2 id="related-title" class="eyebrow text-muted">Panduan lainnya</h2>
+        <ul class="mt-5 divide-y divide-ink/10">
+          {others.map((g) => (
+            <li>
+              <a href={`/panduan/${g.slug}/`} class="group flex items-center justify-between gap-4 py-4 text-base font-medium tracking-[-0.015em] transition-colors hover:text-red">
+                <span>{g.title}</span>
+                <Icon name="arrow" size={14} class="shrink-0 text-muted transition-transform group-hover:rotate-45 group-hover:text-red" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </main>
+
+  <footer class="overflow-hidden bg-paper">
+    <div class="mx-auto grid max-w-[1440px] gap-10 px-5 pb-8 pt-14 md:grid-cols-[1fr_auto] md:px-10 md:pt-16">
+      <div>
+        <p class="text-xl font-medium tracking-[-0.03em]">Anime-mu, <span class="text-red">di genggaman.</span></p>
+        <p class="mt-3 max-w-[34ch] text-xs leading-relaxed text-muted">Nimexx — aplikasi nonton dan download anime Sub Indo untuk Android & iOS.</p>
+        <a href="/" class="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-paper transition-transform hover:scale-[1.03]">
+          <Icon name="left" size={13} /> Kembali ke beranda
+        </a>
+      </div>
+      <nav aria-label="Tautan footer" class="flex gap-16 text-xs">
+        {cols.map((c) => (
+          <div class="flex flex-col gap-2.5">
+            <p class="font-semibold">{c.h}</p>
+            {c.links.map(([href, label]) => <a href={href} class="text-muted transition-colors hover:text-red">{label}</a>)}
+          </div>
+        ))}
+      </nav>
+    </div>
+
+    <p data-wordmark aria-hidden="true" class="mx-auto mt-4 flex max-w-[1440px] select-none justify-center overflow-hidden px-5 text-[23vw] font-bold leading-[0.82] tracking-[-0.07em] text-ink md:px-10 xl:text-[320px]">
+      {'Nimexx'.split('').map((ch, idx) => <span class={`inline-block ${idx === 4 ? 'text-red' : ''}`}>{ch}</span>)}
+    </p>
+
+    <div class="mx-auto flex max-w-[1440px] items-center justify-between border-t border-ink/10 px-5 py-6 text-[11px] text-muted md:px-10">
+      <span class="flex items-center gap-2"><img src="/logo-nimexx.png" alt="" width="16" height="16" class="size-4 rounded-[4px]" /> v{site.apk.version} · Android & iOS</span>
+      <span>© {new Date().getFullYear()} Nimexx. Semua hak dilindungi.</span>
+    </div>
+  </footer>
+</Base>

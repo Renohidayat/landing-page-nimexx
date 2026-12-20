@@ -1,0 +1,207 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Icon from '../components/Icon.astro';
+import { site, iosSteps, iosImportSteps, iosFaqs } from '../data/site';
+
+const hasIpa = Boolean(site.ipaUrl);
+const pageTitle = 'Pasang Nimexx di iPhone (iOS) — Panduan Scarlet';
+const pageDesc =
+  'Panduan langkah demi langkah pasang Nimexx.ipa di iPhone lewat Scarlet, lengkap dengan gambar.';
+const breadcrumbs = [
+  { name: 'Beranda', url: '/' },
+  { name: 'Panduan iOS', url: '/ios/' },
+];
+const cols = [
+  { h: 'Halaman ini', links: [['#pasang-scarlet', 'Pasang Scarlet'], ['#import-ipa', 'Masukkan .ipa'], ['#kendala', 'Kendala'], ['/panduan/', 'Semua panduan']] },
+  { h: 'Aplikasi', links: [['/', 'Beranda'], [site.apkUrl, 'Download Android APK'], ['/#download', 'Info versi']] },
+];
+---
+<Base title={pageTitle} description={pageDesc} home={false} ogAlt="Panduan pasang Nimexx di iPhone lewat Scarlet" breadcrumbs={breadcrumbs}>
+  <Nav />
+
+  <main>
+    <section class="mx-auto max-w-[1160px] px-5 pb-14 pt-28 md:px-10 md:pb-20 md:pt-36" aria-labelledby="ios-title">
+      <a href="/" class="inline-flex items-center gap-1.5 text-xs text-muted transition-colors hover:text-ink">
+        <Icon name="left" size={14} /> Beranda
+      </a>
+
+      <h1 id="ios-title" data-split data-split-now class="display mt-6 max-w-[13ch] text-[clamp(2.6rem,6vw,5.2rem)]">
+        Pasang Nimexx di <span class="text-red">iPhone.</span>
+      </h1>
+
+      <p data-fade class="mt-5 max-w-[46ch] text-sm leading-relaxed text-muted md:text-base">
+        iPhone tidak bisa langsung pasang file aplikasi seperti Android, jadi kita lewat Scarlet dulu. Buka pakai Safari dan ikuti urutannya pelan-pelan.
+      </p>
+
+      <div data-fade class="mt-8 flex flex-wrap items-center gap-3">
+        {hasIpa ? (
+          <a
+            href={site.ipaUrl}
+            download
+            data-track="download_ipa_click"
+            data-track-loc="ios_hero"
+            class="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-[13px] font-medium text-paper transition-transform hover:scale-[1.03] active:scale-95"
+          >
+            <Icon name="download" size={14} /> Unduh Nimexx.ipa
+          </a>
+        ) : (
+          <span
+            aria-disabled="true"
+            class="inline-flex cursor-not-allowed items-center gap-2 rounded-full border border-ink/15 px-5 py-3 text-[13px] font-medium text-muted"
+          >
+            <Icon name="download" size={14} /> Nimexx.ipa · segera hadir
+          </span>
+        )}
+        <a
+          href={site.ios.scarletUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="open_scarlet_click"
+          data-track-loc="ios_hero"
+          class="inline-flex items-center gap-2 rounded-full bg-red px-5 py-3 text-[13px] font-medium text-paper transition-transform hover:scale-[1.03] active:scale-95"
+        >
+          Buka usescarlet.com <Icon name="external" size={13} />
+        </a>
+      </div>
+
+      <p data-fade class="mt-8 max-w-[62ch] border-y border-ink/10 py-4 text-xs leading-relaxed text-ink/80 md:text-[13px]">
+        <strong class="font-semibold text-red">Soal iklan di Scarlet:</strong> kalau pas pencet tombol malah kebuka tab iklan atau pindah halaman aneh, jangan pencet apa-apa di sana. Tutup tab iklannya, balik ke tab Scarlet, lalu pencet tombol yang sama lagi. File <code>Nimexx.ipa</code> juga masih dirapikan, jadi sementara pasang Scarlet-nya dulu.
+      </p>
+
+      <nav aria-label="Loncat ke bagian" class="mt-6 flex flex-wrap gap-6 text-xs text-muted">
+        <a href="#pasang-scarlet" class="underline decoration-ink/20 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink">Pasang Scarlet</a>
+        <a href="#import-ipa" class="underline decoration-ink/20 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink">Masukkan .ipa</a>
+        <a href="#kendala" class="underline decoration-ink/20 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink">Kalau gagal</a>
+      </nav>
+    </section>
+
+    <section id="pasang-scarlet" class="mx-auto max-w-[1160px] px-5 py-12 md:px-10 md:py-20" aria-labelledby="scarlet-title">
+      <div class="mb-10 flex flex-col justify-between gap-4 md:mb-14 md:flex-row md:items-end">
+        <div>
+          <p class="eyebrow mb-3 text-muted">Scarlet · {site.ios.minIos}</p>
+          <h2 id="scarlet-title" data-split class="display text-[clamp(2rem,4vw,3.4rem)]">
+            Pasang Scarlet dulu.
+          </h2>
+        </div>
+        <p class="max-w-[34ch] text-xs leading-relaxed text-muted md:text-sm">
+          10 gambar singkat dari awal sampai Scarlet bisa dibuka. Kerjakan satu per satu.
+        </p>
+      </div>
+
+      <ol class="border-b border-ink/10">
+        {iosSteps.map((step, i) => (
+          <li
+            data-fade
+            class="grid gap-6 border-t border-ink/10 py-10 md:grid-cols-[84px_1fr_320px] md:items-start md:gap-10 md:py-14"
+          >
+            <span class="text-2xl font-medium tabular-nums tracking-[-0.04em] text-red md:pt-0.5 md:text-3xl">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+
+            <div class="max-w-[44ch]">
+              <h3 class="text-xl font-medium leading-snug tracking-[-0.025em] md:text-2xl">
+                {step.title}
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-muted">
+                {step.desc}
+              </p>
+              {'tip' in step && step.tip && (
+                <p class="mt-4 text-xs leading-relaxed text-ink/70">
+                  Catatan: {step.tip}
+                </p>
+              )}
+            </div>
+
+            <div class="md:justify-self-end">
+              <img
+                src={step.img}
+                alt={`Langkah ${i + 1}: ${step.title}`}
+                width="620"
+                height="760"
+                loading={i < 2 ? 'eager' : 'lazy'}
+                decoding="async"
+                class="lift aspect-[4/5] w-full max-w-[300px] rounded-[16px] bg-white object-contain md:w-[300px]"
+              />
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="import-ipa" class="mx-auto grid max-w-[1160px] gap-10 px-5 py-16 md:grid-cols-[0.75fr_1.25fr] md:gap-16 md:px-10 md:py-24" aria-labelledby="import-title">
+      <div>
+        <p class="eyebrow mb-3 text-muted">Setelah Scarlet aktif</p>
+        <h2 id="import-title" data-split class="display max-w-[11ch] text-[clamp(2rem,4vw,3.4rem)]">
+          Masukkan <span class="text-red">Nimexx.ipa</span> ke Scarlet.
+        </h2>
+        <p data-fade class="mt-4 max-w-[32ch] text-sm leading-relaxed text-muted">
+          Dikerjakan nanti begitu file Nimexx.ipa sudah aktif di tombol paling atas.
+        </p>
+      </div>
+
+      <ol class="flex flex-col">
+        {iosImportSteps.map((s, i) => (
+          <li data-fade class="flex gap-5 border-b border-ink/10 py-5 first:border-t md:gap-7">
+            <span class="pt-0.5 text-xs font-semibold tabular-nums text-red">0{i + 1}</span>
+            <div>
+              <h3 class="text-base font-medium tracking-[-0.015em]">{s.title}</h3>
+              <p class="mt-1 max-w-[52ch] text-sm leading-relaxed text-muted">{s.desc}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="kendala" class="mx-auto grid max-w-[1160px] gap-10 px-5 pb-24 pt-12 md:grid-cols-[0.75fr_1.25fr] md:gap-16 md:px-10 md:pb-32 md:pt-16" aria-labelledby="ios-faq-title">
+      <div>
+        <p class="eyebrow mb-3 text-muted">Bantuan</p>
+        <h2 id="ios-faq-title" data-split class="display max-w-[10ch] text-[clamp(2rem,4vw,3.4rem)]">
+          Kalau gagal atau <span class="text-muted">bingung.</span>
+        </h2>
+      </div>
+      <div class="flex flex-col">
+        {iosFaqs.map((f) => (
+          <details data-fade class="group border-b border-ink/10 py-5 first:border-t">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium tracking-[-0.01em] md:text-lg [&::-webkit-details-marker]:hidden">
+              {f.q}
+              <span class="grid size-8 shrink-0 place-items-center rounded-full bg-paper transition-[rotate,background-color,color] duration-300 group-open:rotate-45 group-open:bg-red group-open:text-paper">
+                <Icon name="plus" size={14} />
+              </span>
+            </summary>
+            <p class="max-w-[60ch] pt-3 text-sm leading-relaxed text-muted">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <footer class="overflow-hidden bg-paper">
+    <div class="mx-auto grid max-w-[1440px] gap-10 px-5 pb-8 pt-14 md:grid-cols-[1fr_auto] md:px-10 md:pt-16">
+      <div>
+        <p class="text-xl font-medium tracking-[-0.03em]">Anime-mu, <span class="text-red">di genggaman.</span></p>
+        <p class="mt-3 max-w-[34ch] text-xs leading-relaxed text-muted">Nimexx — aplikasi nonton dan download anime Sub Indo untuk Android & iOS.</p>
+        <a href="/" class="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-paper transition-transform hover:scale-[1.03]">
+          <Icon name="left" size={13} /> Kembali ke beranda
+        </a>
+      </div>
+      <nav aria-label="Tautan footer" class="flex gap-16 text-xs">
+        {cols.map((c) => (
+          <div class="flex flex-col gap-2.5">
+            <p class="font-semibold">{c.h}</p>
+            {c.links.map(([href, label]) => <a href={href} class="text-muted transition-colors hover:text-red">{label}</a>)}
+          </div>
+        ))}
+      </nav>
+    </div>
+
+    <p data-wordmark aria-hidden="true" class="mx-auto mt-4 flex max-w-[1440px] select-none justify-center overflow-hidden px-5 text-[23vw] font-bold leading-[0.82] tracking-[-0.07em] text-ink md:px-10 xl:text-[320px]">
+      {'Nimexx'.split('').map((ch, idx) => <span class={`inline-block ${idx === 4 ? 'text-red' : ''}`}>{ch}</span>)}
+    </p>
+
+    <div class="mx-auto flex max-w-[1440px] items-center justify-between border-t border-ink/10 px-5 py-6 text-[11px] text-muted md:px-10">
+      <span class="flex items-center gap-2"><img src="/logo-nimexx.png" alt="" width="16" height="16" class="size-4 rounded-[4px]" /> Android & iOS ({site.ios.minIos})</span>
+      <span>© {new Date().getFullYear()} Nimexx. Semua hak dilindungi.</span>
+    </div>
+  </footer>
+</Base>

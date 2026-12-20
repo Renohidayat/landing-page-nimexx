@@ -1,17 +1,19 @@
 ---
 import Icon from './Icon.astro';
-import { shots, posters, site } from '../data/site';
+import { site } from '../data/site';
+import { fetchPopularAnime } from '../data/ylnime';
 
+const popular = await fetchPopularAnime();
 const deck = [
-  { src: '/banner/card-1.jpg', alt: 'Streaming Anti Buffer di NimeXx', desk: true },
-  { src: '/banner/anime-1.jpg', alt: 'Poster anime Shingeki no Kyojin' },
-  { src: '/banner/card-3.jpg', alt: '37+ Genre Lengkap di NimeXx' },
-  { src: '/banner/anime-2.jpg', alt: 'Poster anime Kimetsu no Yaiba' },
-  { src: '/banner/card-5.jpg', alt: 'NimeXx Sub Indo Gratis Tanpa Iklan' },
-  { src: '/banner/anime-3.jpg', alt: 'Poster anime Jujutsu Kaisen' },
-  { src: '/banner/card-6.jpg', alt: 'Nobar Bareng Teman di NimeXx' },
-  { src: '/banner/anime-4.jpg', alt: 'Poster anime Death Note' },
-  { src: '/banner/card-9.jpg', alt: 'Koleksi & Mode Offline di NimeXx', desk: true },
+  { src: '/banner/card-1.jpg', alt: 'Streaming Anti Buffer di Nimexx', desk: true },
+  { src: popular[0].thumb, alt: `Poster anime ${popular[0].title}`, animeIdx: 0 },
+  { src: '/banner/card-3.jpg', alt: '37+ Genre Lengkap di Nimexx' },
+  { src: popular[1].thumb, alt: `Poster anime ${popular[1].title}`, animeIdx: 1 },
+  { src: '/banner/card-5.jpg', alt: 'Nimexx Sub Indo Gratis Tanpa Iklan' },
+  { src: popular[2].thumb, alt: `Poster anime ${popular[2].title}`, animeIdx: 2 },
+  { src: '/banner/card-6.jpg', alt: 'Nobar Bareng Teman di Nimexx' },
+  { src: popular[3].thumb, alt: `Poster anime ${popular[3].title}`, animeIdx: 3 },
+  { src: '/banner/card-9.jpg', alt: 'Koleksi & Mode Offline di Nimexx', desk: true },
 ];
 const mid = (deck.length - 1) / 2;
 ---
@@ -29,12 +31,12 @@ const mid = (deck.length - 1) / 2;
           data-t={t}
           style={`--cw:clamp(104px,13vw,188px);--fx:${(t * 0.62).toFixed(2)};--fy:${(t * t * 0.035).toFixed(3)};--fr:${(t * 4.2).toFixed(1)};z-index:${20 - Math.abs(t) * 2}`}
         >
-          <img src={c.src} alt={c.alt} width="369" height="660" loading="eager" decoding="async" fetchpriority={Math.abs(t) < 1 ? 'high' : 'auto'} class="h-full w-full object-cover object-top" />
+          <img src={c.src} alt={c.alt} width="369" height="660" loading="eager" decoding="async" referrerpolicy="no-referrer" data-ylnime-hero-anime={c.animeIdx} fetchpriority={Math.abs(t) < 1 ? 'high' : 'auto'} class="h-full w-full object-cover object-top" />
         </figure>
       );
     })}
 
-    <span class="bubble bubble-pop left-[6%] top-[-4%] z-30 md:left-[24%] md:top-[2%]" data-bob="-1">@raka.wibu</span>
+    <span class="bubble bubble-pop left-[6%] top-[-4%] z-30 md:left-[24%] md:top-[2%]" data-bob="-1">@nimexx</span>
     <span class="bubble bubble-ink bubble-tr bubble-pop right-[5%] top-[6%] z-30 md:right-[23%] md:top-[12%]" data-bob="1">
       <Icon name="play" size={9} /> Eps 7 · 1080p
     </span>
@@ -44,13 +46,16 @@ const mid = (deck.length - 1) / 2;
     <p data-fade class="max-w-[34ch] text-pretty text-sm leading-relaxed text-muted">
       Streaming 1080p anti buffering, skip intro otomatis, nobar bareng teman, dan unduh episode untuk ditonton tanpa kuota.
     </p>
-    <div data-fade class="mt-6 flex items-center gap-5">
-      <a href={site.apkUrl} download class="flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-[13px] font-medium text-paper transition-transform hover:scale-[1.03] active:scale-95">
-        <Icon name="download" size={14} /> Download APK gratis
+    <div data-fade class="mt-6 flex flex-wrap items-center justify-center gap-3">
+      <a href={site.apkUrl} download data-track="download_apk_click" data-track-loc="hero" class="flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-[13px] font-medium text-paper transition-transform hover:scale-[1.03] active:scale-95">
+        <Icon name="download" size={14} /> Download APK Android
       </a>
-      <a href="#fitur" class="group flex items-center gap-1 text-[13px] text-muted transition-colors hover:text-ink">
-        Lihat fitur <Icon name="arrow" size={13} class="transition-transform group-hover:rotate-45" />
+      <a href="/ios" data-track="open_ios_guide" data-track-loc="hero" class="lift flex items-center gap-2 rounded-full bg-paper px-5 py-3 text-[13px] font-medium text-ink transition-transform hover:scale-[1.03] active:scale-95">
+        <Icon name="phone" size={14} class="text-red" /> Download iOS
       </a>
     </div>
+    <a data-fade href="#fitur" class="group mt-4 flex items-center gap-1 text-[13px] text-muted transition-colors hover:text-ink">
+      Lihat fitur <Icon name="arrow" size={13} class="transition-transform group-hover:rotate-45" />
+    </a>
   </div>
 </section>

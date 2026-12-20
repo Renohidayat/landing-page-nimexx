@@ -1,26 +1,114 @@
 ---
 import '../styles/global.css';
 import { site, faqs } from '../data/site';
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const og = new URL('/og.jpg', Astro.site);
-const jsonLd = [
-  {
+
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface ArticleMeta {
+  headline: string;
+  description: string;
+  datePublished: string;
+  dateModified: string;
+}
+
+interface Props {
+  title?: string;
+  description?: string;
+  home?: boolean;
+  type?: 'website' | 'article';
+  ogAlt?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  article?: ArticleMeta;
+}
+
+const {
+  title = site.title,
+  description = site.description,
+  home = true,
+  type = 'website',
+  ogAlt = 'Nimexx — Aplikasi nonton anime Sub Indo untuk Android dan iOS',
+  breadcrumbs = [],
+  article,
+} = Astro.props;
+
+const base = Astro.site ?? new URL('https://nimexx.biz.id');
+const canonical = new URL(Astro.url.pathname, base);
+const og = new URL('/og.jpg', base);
+const gaId = import.meta.env.PUBLIC_GA_ID;
+
+const jsonLd: Record<string, unknown>[] = [];
+
+if (home) {
+  jsonLd.push(
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: site.name,
+      url: base.href,
+      inLanguage: 'id-ID',
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'MobileApplication',
+      name: site.name,
+      url: base.href,
+      downloadUrl: new URL(site.apkUrl, base).href,
+      image: og.href,
+      operatingSystem: 'Android, iOS',
+      applicationCategory: 'EntertainmentApplication',
+      description: site.description,
+      softwareVersion: site.apk.version,
+      fileSize: site.apk.size,
+      inLanguage: 'id',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  );
+}
+
+if (breadcrumbs.length > 0) {
+  jsonLd.push({
     '@context': 'https://schema.org',
-    '@type': 'MobileApplication',
-    name: site.name,
-    operatingSystem: 'Android',
-    applicationCategory: 'EntertainmentApplication',
-    description: site.description,
-    softwareVersion: site.apk.version,
-    fileSize: site.apk.size,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' },
-  },
-  {
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((b, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: b.name,
+      item: new URL(b.url, base).href,
+    })),
+  });
+}
+
+if (article) {
+  jsonLd.push({
     '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-  },
-];
+    '@type': 'Article',
+    headline: article.headline,
+    description: article.description,
+    image: og.href,
+    datePublished: article.datePublished,
+    dateModified: article.dateModified,
+    inLanguage: 'id-ID',
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical.href },
+    author: { '@type': 'Organization', name: site.name, url: base.href },
+    publisher: {
+      '@type': 'Organization',
+      name: site.name,
+      logo: { '@type': 'ImageObject', url: new URL('/logo-nimexx.png', base).href },
+    },
+  });
+}
 ---
 <!doctype html>
 <html lang="id" class="bg-bg">
@@ -28,27 +116,50 @@ const jsonLd = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#f4f4f2" />
-    <title>{site.title}</title>
-    <meta name="description" content={site.description} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/logo-nimexx.png" type="image/png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="preload" as="image" href="/img/banner-pedang-senja.webp" type="image/webp" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:title" content={site.title} />
-    <meta property="og:description" content={site.description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta property="og:locale" content="id_ID" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={site.title} />
-    <meta name="twitter:description" content={site.description} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={og} />
+    <meta name="twitter:image:alt" content={ogAlt} />
+    {article && (
+      <>
+        <meta property="article:published_time" content={article.datePublished} />
+        <meta property="article:modified_time" content={article.dateModified} />
+      </>
+    )}
     <script is:inline>
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js');
     </script>
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {jsonLd.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {gaId && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+        <script is:inline define:vars={{ gaId }}>
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { window.dataLayer.push(arguments); };
+          window.gtag('js', new Date());
+          window.gtag('config', gaId, { anonymize_ip: true });
+        </script>
+      </>
+    )}
   </head>
   <body class="bg-bg font-sans text-ink antialiased">
     <slot />

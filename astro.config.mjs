@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://nimexx.vercel.app',
+  site: process.env.SITE_URL || 'https://nimexx.biz.id',
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],

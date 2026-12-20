@@ -1,10 +1,12 @@
 export const site = {
-  name: 'NimeXx',
-  title: 'NimeXx — Nonton & Download Anime Sub Indo 1080p di Android',
+  name: 'Nimexx',
+  title: 'Nimexx — Aplikasi Nonton Anime Sub Indo Android & iOS (1080p, Nobar, Offline)',
   description:
-    'NimeXx adalah aplikasi anime Sub Indo untuk Android: streaming 1080p anti buffering, skip intro otomatis, nonton bareng, cast ke TV, dan download episode untuk ditonton offline.',
+    'Unduh Nimexx v1.0.0 untuk Android & iOS: streaming anime Sub Indo 1080p, skip intro otomatis, nobar bareng teman, cast ke smart TV via QR, dan mode offline.',
   apkUrl: '/download/nimexx-latest.apk',
-  apk: { version: '2.4.0', size: '28 MB', minAndroid: 'Android 7.0+' },
+  apk: { version: '1.0.0', size: '28 MB', minAndroid: 'Android 7.0+' },
+  ipaUrl: '', // Isi link download Nimexx.ipa nanti setelah selesai perbaikan
+  ios: { minIos: 'iOS 14+', scarletUrl: 'https://usescarlet.com' },
 };
 
 export type Poster = { src: string; title: string; genre: string; eps: string };
@@ -47,12 +49,12 @@ export const genres = [
 
 export const faqs = [
   {
-    q: 'Apakah NimeXx gratis?',
+    q: 'Apakah Nimexx gratis?',
     a: 'Ya. Semua fitur inti — streaming, download episode, nonton bareng, dan cast ke TV — bisa dipakai tanpa biaya langganan.',
   },
   {
-    q: 'Bagaimana cara install APK NimeXx?',
-    a: 'Unduh file APK, buka file tersebut, izinkan “Instal dari sumber ini” saat diminta, lalu ketuk Instal. Setelah selesai, buka NimeXx dan mulai menonton.',
+    q: 'Bagaimana cara install APK Nimexx?',
+    a: 'Unduh file APK, buka file tersebut, izinkan “Instal dari sumber ini” saat diminta, lalu ketuk Instal. Setelah selesai, buka Nimexx dan mulai menonton.',
   },
   {
     q: 'Bisa nonton anime offline tanpa kuota?',
@@ -63,7 +65,116 @@ export const faqs = [
     a: 'Tersedia pilihan 360p hingga 1080p dengan multi-server, jadi kamu bisa menyesuaikan dengan kecepatan jaringan.',
   },
   {
-    q: 'Apakah NimeXx bisa dipakai di TV?',
+    q: 'Apakah Nimexx bisa dipakai di TV?',
     a: 'Bisa. Sambungkan lewat Chromecast, Miracast, atau scan kode QR untuk lanjut menonton di layar TV maupun PC.',
   },
 ];
+
+export const iosSteps = [
+  {
+    img: '/ios/step-01.jpg',
+    title: 'Buka web Scarlet, lalu geser ke bawah',
+    desc: 'Tekan tombol Buka usescarlet.com di atas. Kalau sudah kebuka di Safari, geser layar pelan-pelan ke bawah sampai ketemu tombol merah.',
+    tip: 'Kalau tiba-tiba kebuka tab iklan, tutup saja tab iklannya dan balik lagi ke tab Scarlet.',
+  },
+  {
+    img: '/ios/step-02.jpg',
+    title: 'Pencet tombol Install',
+    desc: 'Kalau sudah lihat kotak merah bertuliskan Install (Signed), pencet tombol itu sekali.',
+    tip: 'Di sini iklan sering muncul. Kalau pindah ke halaman aneh, tutup tab itu lalu balik dan pencet Install lagi.',
+  },
+  {
+    img: '/ios/step-03.jpg',
+    title: 'Pilih Direct Install',
+    desc: 'Bakal muncul daftar tombol merah. Pencet yang paling atas: Direct Install.',
+    tip: 'Cukup pilih yang paling atas, yang lain tidak usah disentuh.',
+  },
+  {
+    img: '/ios/step-04.jpg',
+    title: 'Tunggu hitungan mundur sampai 0',
+    desc: 'Diamkan saja layarnya sampai angka di tengah turun ke 0. Jangan ditutup atau di-refresh dulu.',
+    tip: 'Gambar iklan yang muncul di bawah angka boleh diabaikan.',
+  },
+  {
+    img: '/ios/step-05.jpg',
+    title: 'Pencet Open',
+    desc: 'Begitu muncul kotak bertuliskan Open this page in “iTunes”?, pencet tulisan Open.',
+  },
+  {
+    img: '/ios/step-06.jpg',
+    title: 'Tunggu proses pasang di layar utama',
+    desc: 'Keluar ke layar utama iPhone kamu. Lihat ikon Loading... — tunggu sampai lingkarannya penuh.',
+    tip: 'Pastikan Wi-Fi atau data internet tetap nyala selama menunggu.',
+  },
+  {
+    img: '/ios/step-07.jpg',
+    title: 'Scarlet sudah terpasang',
+    desc: 'Kalau ikon S warna merah bertuliskan Scarlet sudah muncul, artinya aplikasinya sudah masuk.',
+  },
+  {
+    img: '/ios/step-08.jpg',
+    title: 'Muncul Unable to Verify App? Tenang',
+    desc: 'Saat pertama kali dibuka, iPhone memang bakal menolak. Pencet saja Cancel — kita izinkan lewat Pengaturan di langkah berikutnya.',
+  },
+  {
+    img: '/ios/step-09.jpg',
+    title: 'Buka Pengaturan → Umum → VPN & Manajemen Perangkat',
+    desc: 'Masuk ke aplikasi Settings (Pengaturan), pilih General (Umum), lalu VPN & Device Management. Di bawah tulisan ENTERPRISE APP, pencet nama perusahaan yang muncul.',
+    tip: 'Nama perusahaannya bisa beda dari gambar (tidak harus Henan Provincial...). Yang penting pencet nama di bawah tulisan Enterprise App.',
+  },
+  {
+    img: '/ios/step-10.jpg',
+    title: 'Pencet Trust',
+    desc: 'Di layar berikutnya, pencet tulisan merah Trust pada kotak konfirmasi. Selesai — sekarang Scarlet sudah bisa dibuka.',
+  },
+] as const;
+
+export const iosImportSteps = [
+  {
+    title: 'Pastikan file Nimexx.ipa sudah ada',
+    desc: 'Setelah file Nimexx.ipa tersedia dan kamu unduh lewat Safari, cek di aplikasi Files (File) → folder Downloads (Unduhan).',
+  },
+  {
+    title: 'Buka aplikasi Scarlet',
+    desc: 'Pencet ikon Scarlet di layar utama iPhone kamu.',
+  },
+  {
+    title: 'Pencet ikon tengah di bagian bawah',
+    desc: 'Di bar paling bawah Scarlet, pencet ikon panah ke bawah (menu untuk memasukkan aplikasi).',
+  },
+  {
+    title: 'Pencet ikon tambah di pojok kanan atas',
+    desc: 'Pilih ikon tambah / import di kanan atas layar untuk mencari file dari iPhone.',
+  },
+  {
+    title: 'Pilih file Nimexx.ipa',
+    desc: 'Cari file Nimexx.ipa di folder Downloads, lalu pencet. Tunggu prosesnya berjalan sampai 100%.',
+  },
+  {
+    title: 'Pencet Install & mulai nonton',
+    desc: 'Kalau muncul kotak konfirmasi pemasangan, pencet Install. Tunggu ikon Nimexx muncul di layar utama, lalu buka.',
+  },
+] as const;
+
+export const iosFaqs = [
+  {
+    q: 'Setiap pencet tombol di Scarlet malah kebuka halaman iklan?',
+    a: 'Itu memang sering terjadi di usescarlet.com. Jangan pencet apa-apa di halaman iklan itu. Langsung tutup tab iklannya, balik lagi ke tab Scarlet, lalu pencet tombol yang sama sekali lagi. Kadang perlu 2–3 kali.',
+  },
+  {
+    q: 'Nama perusahaan di Pengaturan beda dengan yang ada di gambar?',
+    a: 'Normal. Scarlet kadang mengganti sertifikat dari waktu ke waktu sehingga nama perusahaannya ikut berubah. Cukup pilih nama apa pun yang muncul di bawah tulisan ENTERPRISE APP.',
+  },
+  {
+    q: 'Sudah pencet Trust, tapi masih muncul Unable to Verify App?',
+    a: 'Biasanya itu tanda sertifikat gratis Scarlet lagi dicabut (revoked) oleh Apple. Ini bukan karena aplikasi Nimexx rusak — kamu cukup tunggu sampai pihak Scarlet memperbarui sertifikatnya, lalu coba pasang ulang nanti.',
+  },
+  {
+    q: 'Kenapa tombol download Nimexx.ipa belum bisa diklik?',
+    a: 'File versi iOS (.ipa) saat ini masih dirapikan supaya lebih stabil. Kamu tetap bisa pasang Scarlet lebih dulu pakai panduan di halaman ini, jadi nanti begitu file Nimexx.ipa dirilis tinggal langsung dimasukkan.',
+  },
+  {
+    q: 'Kalau file .ipa sudah diunduh, tersimpannya di mana?',
+    a: 'Kalau mengunduh lewat Safari, filenya otomatis masuk ke aplikasi Files (File) → Browse → On My iPhone atau iCloud Drive → folder Downloads (Unduhan).',
+  },
+] as const;

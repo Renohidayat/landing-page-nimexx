@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { initAnalytics } from './analytics';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -192,38 +193,122 @@ function initHero() {
 function initShowcase(mm: gsap.MatchMedia) {
   const sec = $('[data-showcase]');
   if (!sec) return;
-  const track = $('[data-showcase-track]', sec)!;
   const cards = $$('[data-showcase-card]', sec);
-  const collapse = (i: number) => ({
-    x: -(cards[i].offsetLeft - cards[0].offsetLeft) + i * 8,
-    y: -(cards[i].offsetTop - cards[0].offsetTop) + track.offsetHeight * 0.18 + i * 5,
-    rotation: (i - 2) * 3,
-  });
-  const from = {
-    x: (i: number) => collapse(i).x, y: (i: number) => collapse(i).y,
-    rotation: (i: number) => collapse(i).rotation, scale: 0.92,
+  const animateCards = (isMob: boolean) => {
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: sec,
+        start: 'top top',
+        end: isMob ? '+=140%' : '+=180%',
+        scrub: 0.8,
+        pin: true,
+        refreshPriority: 3,
+        invalidateOnRefresh: true,
+      },
+    });
+    tl.from(cards, {
+      x: () => innerWidth * (isMob ? 0.85 : 0.7),
+      y: isMob ? 70 : 120,
+      rotation: 14,
+      opacity: 0,
+      stagger: 0.18,
+      ease: 'power3.out',
+      duration: 1,
+    })
+      .to(cards, { y: (i) => -i * (isMob ? 16 : 30), rotation: (i) => (i - 2) * 3, duration: 0.8, ease: 'none' }, '+=0.1')
+      .to(cards, { x: (i) => (isMob ? -50 - i * 12 : -80 - i * 20), y: (i) => (isMob ? -120 - i * 35 : -200 - i * 60), opacity: 0, stagger: 0.06, duration: 0.8, ease: 'power2.in' });
   };
-  mm.add(DESK, () => {
-    gsap.fromTo(cards, from, {
-      x: 0, y: 0, rotation: 0, scale: 1, ease: 'power2.inOut', stagger: 0.04,
-      scrollTrigger: { trigger: sec, start: 'top top', end: '+=90%', scrub: 1, pin: true, refreshPriority: 3, invalidateOnRefresh: true },
-    });
+  mm.add(DESK, () => animateCards(false));
+  mm.add(MOB, () => animateCards(true));
+}
+
+function initPromoVideo() {
+  const wrap = $('[data-promo-wrap]');
+  const video = $<HTMLVideoElement>('[data-promo-video]', wrap ?? document);
+  if (!wrap || !video) return;
+
+  const progress = $('[data-promo-progress]', wrap);
+  let isInView = false;
+  let prefetched = false;
+
+  const ensureLoaded = () => {
+    if (prefetched) return;
+    prefetched = true;
+    video.preload = 'auto';
+    if (video.readyState === 0) video.load();
+  };
+
+  const tryPlay = () => {
+    ensureLoaded();
+    const p = video.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {
+        if (!video.muted) {
+          video.muted = true;
+          video.play().catch(() => {});
+        }
+      });
+    }
+  };
+
+  video.addEventListener('click', () => {
+    video.muted = !video.muted;
+    if (video.paused) tryPlay();
   });
-  mm.add(MOB, () => {
-    gsap.fromTo(cards, from, {
-      x: 0, y: 0, rotation: 0, scale: 1, ease: 'power2.out', stagger: 0.04,
-      scrollTrigger: { trigger: track, start: 'top 90%', end: 'center 45%', scrub: 1, invalidateOnRefresh: true },
-    });
+
+  video.addEventListener('timeupdate', () => {
+    if (!progress || !video.duration) return;
+    progress.style.transform = `scaleX(${Math.min(1, video.currentTime / video.duration)})`;
+  });
+
+  // Stage 1: silently buffer when user approaches the section so playback starts instantly
+  const prefetchIO = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        ensureLoaded();
+        prefetchIO.disconnect();
+      }
+    },
+    { rootMargin: '500px 0px' },
+  );
+  prefetchIO.observe(wrap);
+
+  // Stage 2: autoplay when visible, pause immediately when scrolled past
+  const playIO = new IntersectionObserver(
+    (entries) => {
+      const entry = entries[0];
+      isInView = Boolean(entry?.isIntersecting && entry.intersectionRatio >= 0.35);
+      if (isInView && !document.hidden && !reduce) {
+        tryPlay();
+      } else if (!isInView && !video.paused) {
+        video.pause();
+      }
+    },
+    { threshold: [0, 0.35] },
+  );
+  playIO.observe(wrap);
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && !video.paused) {
+      video.pause();
+    } else if (!document.hidden && isInView && !reduce) {
+      tryPlay();
+    }
   });
 }
 
 function initStreaming() {
-  const media = $('[data-stream-media]');
-  if (!media) return;
-  const st = { trigger: media, start: 'top 90%', end: 'top 20%', scrub: 1 };
-  gsap.to(media, { clipPath: 'inset(0% 0% round 22px)', ease: 'none', scrollTrigger: st });
-  gsap.to($('[data-stream-img]', media), { scale: 1, ease: 'none', scrollTrigger: { trigger: media, start: 'top bottom', end: 'bottom top', scrub: true } });
-  gsap.to($('[data-stream-progress]', media), { scaleX: 0.72, ease: 'none', scrollTrigger: { trigger: media, start: 'top 70%', end: 'bottom 30%', scrub: true } });
+  const wrap = $('[data-promo-wrap]');
+  if (wrap) {
+    gsap.from(wrap, {
+      y: 36,
+      opacity: 0,
+      duration: 0.9,
+      ease: 'expo.out',
+      clearProps: 'transform,opacity',
+      scrollTrigger: { trigger: wrap, start: 'top 88%', once: true },
+    });
+  }
   const g = $('[data-genre-marquee]');
   if (g) gsap.to(g, { xPercent: -50, duration: 38, ease: 'none', repeat: -1 });
 }
@@ -370,12 +455,81 @@ function initClosing() {
   });
 }
 
+function initWordmark() {
+  const wm = $('[data-wordmark]');
+  if (!wm) return;
+  gsap.from(wm.children, { yPercent: 100, duration: 1.2, stagger: 0.06, ease: 'expo.out', scrollTrigger: { trigger: wm, start: 'top 95%', once: true } });
+}
+
+/* ---------- realtime YLnime popular anime ---------- */
+
+async function initRealtimePopular() {
+  if (!$('[data-ylnime-hero-anime], [data-ylnime-rail-item], [data-ylnime-spot-top-img], [data-ylnime-spot-anime]')) return;
+  try {
+    const res = await fetch('https://ylnime-api.vercel.app/api/v1/popular?period=week');
+    if (!res.ok) return;
+    const json = (await res.json()) as {
+      data?: Array<{ title?: string; thumb?: string; rank?: number; views?: string }>;
+    };
+    const list = (json?.data ?? []).filter((a) => a && a.title && a.thumb);
+    if (!list.length) return;
+
+    $$<HTMLImageElement>('[data-ylnime-hero-anime]').forEach((img) => {
+      const idx = Number(img.dataset.ylnimeHeroAnime);
+      const item = list[idx];
+      if (!item) return;
+      img.src = item.thumb!;
+      img.alt = `Poster anime ${item.title}`;
+    });
+
+    $$('[data-ylnime-rail-item]').forEach((el) => {
+      const idx = Number(el.dataset.ylnimeRailItem);
+      const item = list[idx];
+      if (!item) return;
+      const img = $<HTMLImageElement>('[data-ylnime-rail-img]', el);
+      const title = $('[data-ylnime-rail-title]', el);
+      const meta = $('[data-ylnime-rail-meta]', el);
+      if (img) {
+        img.src = item.thumb!;
+        img.alt = `Poster anime ${item.title}`;
+      }
+      if (title) title.textContent = item.title!;
+      if (meta) meta.textContent = `#${item.rank ?? idx + 1} Terpopuler · ${item.views ?? ''}`;
+    });
+
+    const top = list[0];
+    if (top) {
+      const topImg = $<HTMLImageElement>('[data-ylnime-spot-top-img]');
+      const topViews = $('[data-ylnime-spot-top-views]');
+      const topTitle = $('[data-ylnime-spot-top-title]');
+      if (topImg) {
+        topImg.src = top.thumb!;
+        topImg.alt = `Poster anime ${top.title}`;
+      }
+      if (topViews && top.views) topViews.textContent = top.views;
+      if (topTitle) topTitle.textContent = top.title!;
+    }
+
+    $$<HTMLImageElement>('[data-ylnime-spot-anime]').forEach((img) => {
+      const idx = Number(img.dataset.ylnimeSpotAnime);
+      const item = list[idx % list.length];
+      if (!item) return;
+      img.src = item.thumb!;
+    });
+  } catch {
+    // Keep pre-rendered popular anime fallback on network errors
+  }
+}
+
 /* ---------- boot ---------- */
 
+initAnalytics();
+initRealtimePopular();
 initScroll();
 initMenu();
 initAnchors();
 initFeatures();
+initPromoVideo();
 
 if (reduce) {
   initRail();
@@ -394,6 +548,7 @@ if (reduce) {
   initApk();
   initMarquee();
   initClosing();
+  initWordmark();
   initFloat();
   ScrollTrigger.sort();
   addEventListener('load', () => ScrollTrigger.refresh());
