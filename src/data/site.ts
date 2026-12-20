@@ -3,10 +3,10 @@ export const site = {
   title: 'Nimexx — Aplikasi Nonton Anime Sub Indo Android & iOS (1080p, Nobar, Offline)',
   description:
     'Unduh Nimexx v1.0.0 untuk Android & iOS: streaming anime Sub Indo 1080p, skip intro otomatis, nobar bareng teman, cast ke smart TV via QR, dan mode offline.',
-  apkUrl: '/download/nimexx-latest.apk',
-  apk: { version: '1.0.0', size: '28 MB', minAndroid: 'Android 7.0+' },
-  ipaUrl: '', // Isi link download Nimexx.ipa nanti setelah selesai perbaikan
-  ios: { minIos: 'iOS 14+', scarletUrl: 'https://usescarlet.com' },
+  apkUrl: 'https://github.com/Renohidayat/landing-page-nimexx/releases/download/v1.0.0/Nimexx-v1.0.0-arm64.apk',
+  apk: { version: '1.0.0', size: '40 MB', minAndroid: 'Android 7.0+' },
+  ipaUrl: 'https://github.com/Renohidayat/landing-page-nimexx/releases/download/v1.0.0/Nimexx-v1.0.0-unsigned.ipa',
+  ios: { version: '1.0.0', size: '25 MB', minIos: 'iOS 14+', scarletUrl: 'https://usescarlet.com' },
 };
 
 export type Poster = { src: string; title: string; genre: string; eps: string };
@@ -170,8 +170,8 @@ export const iosFaqs = [
     a: 'Biasanya itu tanda sertifikat gratis Scarlet lagi dicabut (revoked) oleh Apple. Ini bukan karena aplikasi Nimexx rusak — kamu cukup tunggu sampai pihak Scarlet memperbarui sertifikatnya, lalu coba pasang ulang nanti.',
   },
   {
-    q: 'Kenapa tombol download Nimexx.ipa belum bisa diklik?',
-    a: 'File versi iOS (.ipa) saat ini masih dirapikan supaya lebih stabil. Kamu tetap bisa pasang Scarlet lebih dulu pakai panduan di halaman ini, jadi nanti begitu file Nimexx.ipa dirilis tinggal langsung dimasukkan.',
+    q: 'Kenapa file Nimexx.ipa tertulis unsigned?',
+    a: 'File iOS memang dibuat dalam format unsigned supaya bisa dipasang lewat Scarlet tanpa harus lewat App Store. Ikuti langkah pasang Scarlet dan Trust di atas sebelum memasukkan file .ipa-nya.',
   },
   {
     q: 'Kalau file .ipa sudah diunduh, tersimpannya di mana?',
