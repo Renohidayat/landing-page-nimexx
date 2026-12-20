@@ -9,7 +9,7 @@ export const GET: APIRoute = ({ site: astroSite }) => {
   const lines = [
     `# ${site.name}`,
     '',
-    `> ${site.name} adalah aplikasi streaming dan unduhan anime subtitle Indonesia gratis untuk Android (${site.apk.minAndroid}, ARM64) dan iOS (${site.ios.minIos}, via Scarlet).`,
+    `> ${site.name} adalah aplikasi streaming dan unduhan anime subtitle Indonesia gratis tanpa iklan di dalam aplikasi untuk Android (${site.apk.minAndroid}, ARM64) dan iOS (${site.ios.minIos}, via Scarlet).`,
     '',
     '## Spesifikasi & Tautan Resmi',
     '',

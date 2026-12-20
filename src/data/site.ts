@@ -1,8 +1,8 @@
 export const site = {
   name: 'Nimexx',
-  title: 'Nimexx — Aplikasi Nonton Anime Sub Indo Android & iOS (1080p, Nobar, Offline)',
+  title: 'Nimexx — Aplikasi Nonton Anime Sub Indo Tanpa Iklan (Android & iOS)',
   description:
-    'Unduh Nimexx v1.0.0 untuk Android & iOS: streaming anime Sub Indo 1080p, skip intro otomatis, nobar bareng teman, cast ke smart TV via QR, dan mode offline.',
+    'Unduh Nimexx v1.0.0 untuk Android & iOS: streaming anime Sub Indo 1080p tanpa iklan, skip intro otomatis, nobar bareng teman, cast ke smart TV via QR, dan mode offline.',
   apkUrl: 'https://github.com/Renohidayat/landing-page-nimexx/releases/download/v1.0.0/Nimexx-v1.0.0-arm64.apk',
   apk: { version: '1.0.0', size: '40 MB', minAndroid: 'Android 7.0+' },
   ipaUrl: 'https://github.com/Renohidayat/landing-page-nimexx/releases/download/v1.0.0/Nimexx-v1.0.0-unsigned.ipa',
@@ -55,8 +55,8 @@ export const faqs = [
     a: 'Nimexx v1.0.0 adalah aplikasi streaming dan unduhan anime subtitle Indonesia (37+ genre) untuk Android 7.0+ (file APK ARM64, 40 MB) dan iOS 14+ (file unsigned IPA 25 MB yang dipasang lewat Scarlet).',
   },
   {
-    q: 'Apakah Nimexx gratis?',
-    a: 'Ya, gratis tanpa biaya langganan. Semua fitur inti — streaming 360p–1080p, skip intro otomatis, download offline, nonton bareng (Watch Party), dan cast ke TV — bisa langsung dipakai.',
+    q: 'Apakah Nimexx gratis dan tanpa iklan?',
+    a: 'Ya. Nimexx gratis tanpa biaya langganan dan bebas iklan di dalam aplikasi — streaming 360p–1080p, skip intro otomatis, download offline, nonton bareng (Watch Party), dan cast ke TV bisa langsung dipakai.',
   },
   {
     q: 'Bagaimana cara install APK Nimexx?',
