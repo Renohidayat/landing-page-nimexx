@@ -7,6 +7,8 @@ export const site = {
   apk: { version: '1.0.0', size: '40 MB', minAndroid: 'Android 7.0+' },
   ipaUrl: 'https://github.com/Renohidayat/landing-page-nimexx/releases/download/v1.0.0/Nimexx-v1.0.0-unsigned.ipa',
   ios: { version: '1.0.0', size: '25 MB', minIos: 'iOS 14+', scarletUrl: 'https://usescarlet.com' },
+  githubUrl: 'https://github.com/Renohidayat/landing-page-nimexx',
+  releaseUrl: 'https://github.com/Renohidayat/landing-page-nimexx/releases/tag/v1.0.0',
 };
 
 export type Poster = { src: string; title: string; genre: string; eps: string };
@@ -49,12 +51,16 @@ export const genres = [
 
 export const faqs = [
   {
+    q: 'Apa itu Nimexx dan tersedia di perangkat apa saja?',
+    a: 'Nimexx v1.0.0 adalah aplikasi streaming dan unduhan anime subtitle Indonesia (37+ genre) untuk Android 7.0+ (file APK ARM64, 40 MB) dan iOS 14+ (file unsigned IPA 25 MB yang dipasang lewat Scarlet).',
+  },
+  {
     q: 'Apakah Nimexx gratis?',
-    a: 'Ya. Semua fitur inti — streaming, download episode, nonton bareng, dan cast ke TV — bisa dipakai tanpa biaya langganan.',
+    a: 'Ya, gratis tanpa biaya langganan. Semua fitur inti — streaming 360p–1080p, skip intro otomatis, download offline, nonton bareng (Watch Party), dan cast ke TV — bisa langsung dipakai.',
   },
   {
     q: 'Bagaimana cara install APK Nimexx?',
-    a: 'Unduh file APK, buka file tersebut, izinkan “Instal dari sumber ini” saat diminta, lalu ketuk Instal. Setelah selesai, buka Nimexx dan mulai menonton.',
+    a: 'Unduh file Nimexx v1.0.0 APK (40 MB) dari halaman resmi nimexx.biz.id, buka file tersebut, izinkan “Instal dari sumber ini” saat Android meminta, lalu ketuk Instal. Untuk iPhone, ikuti panduan pemasangan IPA lewat Scarlet di nimexx.biz.id/ios.',
   },
   {
     q: 'Bisa nonton anime offline tanpa kuota?',
@@ -62,11 +68,11 @@ export const faqs = [
   },
   {
     q: 'Kualitas video apa saja yang tersedia?',
-    a: 'Tersedia pilihan 360p hingga 1080p dengan multi-server, jadi kamu bisa menyesuaikan dengan kecepatan jaringan.',
+    a: 'Tersedia pilihan 360p hingga 1080p dengan multi-server cadangan, jadi kamu bisa menyesuaikan dengan kecepatan jaringan.',
   },
   {
     q: 'Apakah Nimexx bisa dipakai di TV?',
-    a: 'Bisa. Sambungkan lewat Chromecast, Miracast, atau scan kode QR untuk lanjut menonton di layar TV maupun PC.',
+    a: 'Bisa. Sambungkan lewat Chromecast, Miracast/Smart View, atau scan kode QR di browser Smart TV maupun PC/laptop dalam jaringan Wi-Fi yang sama.',
   },
 ];
 

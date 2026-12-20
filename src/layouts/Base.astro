@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { site, faqs } from '../data/site';
+import { site, features, faqs } from '../data/site';
 
 interface BreadcrumbItem {
   name: string;
@@ -37,36 +37,59 @@ const {
 const base = Astro.site ?? new URL('https://nimexx.biz.id');
 const canonical = new URL(Astro.url.pathname, base);
 const og = new URL('/og.jpg', base);
+const logo = new URL('/logo-nimexx.png', base);
+const orgId = new URL('/#organization', base).href;
+const websiteId = new URL('/#website', base).href;
+const appId = new URL('/#app', base).href;
 const gaId = import.meta.env.PUBLIC_GA_ID;
 
-const jsonLd: Record<string, unknown>[] = [];
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': orgId,
+    name: site.name,
+    url: base.href,
+    logo: {
+      '@type': 'ImageObject',
+      url: logo.href,
+      width: 512,
+      height: 512,
+    },
+    sameAs: [site.githubUrl, site.releaseUrl],
+  },
+  {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    name: site.name,
+    url: base.href,
+    inLanguage: 'id-ID',
+    publisher: { '@id': orgId },
+  },
+];
 
 if (home) {
-  jsonLd.push(
+  graph.push(
     {
-      '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      name: site.name,
-      url: base.href,
-      inLanguage: 'id-ID',
-    },
-    {
-      '@context': 'https://schema.org',
       '@type': 'MobileApplication',
+      '@id': appId,
       name: site.name,
       url: base.href,
-      downloadUrl: new URL(site.apkUrl, base).href,
+      downloadUrl: site.apkUrl,
+      installUrl: new URL('/ios/', base).href,
       image: og.href,
       operatingSystem: 'Android, iOS',
       applicationCategory: 'EntertainmentApplication',
       description: site.description,
       softwareVersion: site.apk.version,
       fileSize: site.apk.size,
+      softwareRequirements: `${site.apk.minAndroid} (ARM64) atau ${site.ios.minIos} (via Scarlet)`,
+      featureList: features.map((f) => f.title),
       inLanguage: 'id',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' },
+      publisher: { '@id': orgId },
+      sameAs: [site.githubUrl, site.releaseUrl],
     },
     {
-      '@context': 'https://schema.org',
       '@type': 'FAQPage',
       mainEntity: faqs.map((f) => ({
         '@type': 'Question',
@@ -78,8 +101,7 @@ if (home) {
 }
 
 if (breadcrumbs.length > 0) {
-  jsonLd.push({
-    '@context': 'https://schema.org',
+  graph.push({
     '@type': 'BreadcrumbList',
     itemListElement: breadcrumbs.map((b, idx) => ({
       '@type': 'ListItem',
@@ -91,8 +113,7 @@ if (breadcrumbs.length > 0) {
 }
 
 if (article) {
-  jsonLd.push({
-    '@context': 'https://schema.org',
+  graph.push({
     '@type': 'Article',
     headline: article.headline,
     description: article.description,
@@ -101,14 +122,15 @@ if (article) {
     dateModified: article.dateModified,
     inLanguage: 'id-ID',
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonical.href },
-    author: { '@type': 'Organization', name: site.name, url: base.href },
-    publisher: {
-      '@type': 'Organization',
-      name: site.name,
-      logo: { '@type': 'ImageObject', url: new URL('/logo-nimexx.png', base).href },
-    },
+    author: { '@id': orgId },
+    publisher: { '@id': orgId },
   });
 }
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': graph,
+};
 ---
 <!doctype html>
 <html lang="id" class="bg-bg">
@@ -116,7 +138,7 @@ if (article) {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#f4f4f2" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -124,6 +146,7 @@ if (article) {
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs summary" />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
@@ -148,7 +171,7 @@ if (article) {
     <script is:inline>
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js');
     </script>
-    {jsonLd.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     {gaId && (
       <>
         <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
