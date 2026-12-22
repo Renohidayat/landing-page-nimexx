@@ -194,30 +194,9 @@ function initHero() {
     }, 0.7)
     .fromTo($$('.bubble-pop', stage), { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8, ease: 'back.out(2.2)', stagger: 0.12 }, 1.3);
 
-  const baseZ = (c: HTMLElement) => Number(c.dataset.baseZ) || 10;
   let activeCard: HTMLElement | null = null;
-  const liftCard = (c: HTMLElement) => {
-    const isMob = innerWidth < 768;
-    gsap.to(c, {
-      y: pos(c).y - (isMob ? 24 : 20),
-      rotation: 0,
-      scale: isMob ? 1.09 : 1.05,
-      zIndex: 29,
-      duration: 0.45,
-      ease: 'expo.out',
-      overwrite: 'auto',
-    });
-  };
-  const resetCard = (c: HTMLElement) => {
-    gsap.to(c, {
-      ...pos(c),
-      scale: 1,
-      zIndex: baseZ(c),
-      duration: 0.55,
-      ease: 'expo.out',
-      overwrite: 'auto',
-    });
-  };
+  const liftCard = (c: HTMLElement) => gsap.to(c, { y: pos(c).y - 20, rotation: 0, scale: 1.05, duration: 0.5, ease: 'expo.out' });
+  const resetCard = (c: HTMLElement) => gsap.to(c, { ...pos(c), scale: 1, duration: 0.6, ease: 'expo.out' });
 
   if (matchMedia('(hover: hover)').matches) {
     cards.forEach((c) => {
@@ -257,7 +236,7 @@ function initHero() {
     clearTimeout(rt);
     rt = window.setTimeout(() => {
       activeCard = null;
-      visible().forEach((c) => gsap.set(c, { ...pos(c), opacity: 1, scale: 1, zIndex: baseZ(c) }));
+      visible().forEach((c) => gsap.set(c, { ...pos(c), opacity: 1, scale: 1 }));
     }, 150);
   });
 

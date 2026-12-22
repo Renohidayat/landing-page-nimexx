@@ -29,7 +29,6 @@ const mid = (deck.length - 1) / 2;
         <figure
           class={`fan-card lift absolute left-1/2 top-[8%] aspect-[3/4] w-[var(--cw)] -ml-[calc(var(--cw)/2)] cursor-pointer select-none touch-pan-y overflow-hidden rounded-[14px] bg-paper md:rounded-[18px] ${c.desk ? 'hidden md:block' : ''}`}
           data-t={t}
-          data-base-z={20 - Math.abs(t) * 2}
           style={`--cw:clamp(104px,13vw,188px);--fx:${(t * 0.62).toFixed(2)};--fy:${(t * t * 0.035).toFixed(3)};--fr:${(t * 4.2).toFixed(1)};z-index:${20 - Math.abs(t) * 2}`}
         >
           <img src={c.src} alt={c.alt} width="369" height="660" loading="eager" decoding="async" draggable="false" referrerpolicy="no-referrer" data-ylnime-hero-anime={c.animeIdx} fetchpriority={Math.abs(t) < 1 ? 'high' : 'auto'} class="pointer-events-none h-full w-full object-cover object-top" />
