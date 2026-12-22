@@ -4,11 +4,26 @@ export const site = {
   description:
     'Unduh Nimexx v1.0.0 untuk Android & iOS: streaming anime Sub Indo 1080p tanpa iklan, skip intro otomatis, nobar bareng teman, cast ke smart TV via QR, dan mode offline.',
   apkUrl: 'https://github.com/Renohidayat/landing-page-nimexx/releases/download/v1.0.0/Nimexx-v1.0.0-arm64.apk',
-  apk: { version: '1.0.0', size: '40 MB', minAndroid: 'Android 7.0+' },
+  apk: {
+    version: '1.0.0',
+    size: '40 MB',
+    minAndroid: 'Android 7.0+',
+    arch: 'ARM64 (arm64-v8a)',
+    sha256: 'e4446785bb8b555b2682405008a9c6c854fbf7e84bea2ec8debe914a1a723506',
+  },
   ipaUrl: 'https://github.com/Renohidayat/landing-page-nimexx/releases/download/v1.0.0/Nimexx-v1.0.0-unsigned.ipa',
-  ios: { version: '1.0.0', size: '25 MB', minIos: 'iOS 14+', scarletUrl: 'https://usescarlet.com' },
+  ios: {
+    version: '1.0.0',
+    size: '25 MB',
+    minIos: 'iOS 14+',
+    scarletUrl: 'https://usescarlet.com',
+    sha256: '8bdd563d69be01e60d1def0d669d0a82c95e5854983eec0d96c8e1bc251a04f8',
+  },
   githubUrl: 'https://github.com/Renohidayat/landing-page-nimexx',
   releaseUrl: 'https://github.com/Renohidayat/landing-page-nimexx/releases/tag/v1.0.0',
+  contactUrl: 'https://github.com/Renohidayat/landing-page-nimexx/issues',
+  contactEmail: '',
+  updatedAt: '2026-12-22',
 };
 
 export type Poster = { src: string; title: string; genre: string; eps: string };

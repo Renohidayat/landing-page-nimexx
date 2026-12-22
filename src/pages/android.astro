@@ -1,0 +1,171 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const pageTitle = `Download Nimexx APK Android v${site.apk.version} (${site.apk.size}) — Tanpa Iklan`;
+const pageDesc = `Unduh file resmi Nimexx v${site.apk.version} APK ARM64 (${site.apk.size}) untuk ${site.apk.minAndroid}. Lengkap dengan checksum SHA-256, panduan install aman, dan catatan rilis.`;
+const breadcrumbs = [
+  { name: 'Beranda', url: '/' },
+  { name: 'Android APK', url: '/android/' },
+];
+
+const specs = [
+  ['Versi', `v${site.apk.version}`],
+  ['Ukuran file', site.apk.size],
+  ['Arsitektur', site.apk.arch],
+  ['Minimum OS', site.apk.minAndroid],
+  ['Biaya & iklan', 'Gratis · tanpa iklan di dalam aplikasi'],
+  ['Sumber resmi', 'GitHub Releases (Renohidayat/landing-page-nimexx)'],
+];
+
+const installSteps = [
+  { t: 'Unduh APK resmi', d: `Tekan tombol Download APK (${site.apk.size}) di atas. Pastikan alamat pengunduhan berasal dari nimexx.biz.id atau GitHub Releases resmi.` },
+  { t: 'Buka file yang sudah selesai diunduh', d: 'Ketuk notifikasi unduhan selesai, atau cari Nimexx-v1.0.0-arm64.apk di folder Download pada pengelola file.' },
+  { t: 'Izinkan pemasangan dari browser', d: 'Jika Android menampilkan peringatan “Instal aplikasi tidak dikenal”, pilih Pengaturan lalu aktifkan izin hanya untuk browser yang kamu pakai.' },
+  { t: 'Selesaikan instalasi', d: 'Kembali, ketuk Instal, lalu buka Nimexx. Setelah selesai, kamu boleh mematikan lagi izin instalasi dari browser.' },
+];
+
+const androidFaqs = [
+  {
+    q: 'Apakah Nimexx APK aman dipasang di HP Android?',
+    a: 'File APK resmi hanya dibagikan lewat nimexx.biz.id dan GitHub Releases Renohidayat. Kamu bisa mencocokkan checksum SHA-256 di halaman ini untuk memastikan file tidak berubah.',
+  },
+  {
+    q: 'Kenapa muncul peringatan “File mungkin berbahaya” di Chrome?',
+    a: 'Chrome selalu menampilkan pesan standar tersebut untuk semua file .apk yang diunduh langsung dari browser di luar Play Store. Pastikan sumbernya benar dari GitHub Releases resmi Nimexx sebelum melanjutkan.',
+  },
+  {
+    q: 'Muncul “Aplikasi tidak terpasang” saat instalasi?',
+    a: 'Biasanya terjadi karena ruang penyimpanan kurang, file belum selesai terunduh penuh (ukuran wajib 40 MB), atau HP memakai arsitektur 32-bit lama. File saat ini ditargetkan untuk perangkat ARM64 (mayoritas HP Android keluaran 2017 ke atas).',
+  },
+];
+---
+<Base
+  title={pageTitle}
+  description={pageDesc}
+  home={false}
+  ogAlt="Download Nimexx APK Android resmi"
+  breadcrumbs={breadcrumbs}
+>
+  <Nav />
+
+  <main class="mx-auto max-w-[1160px] px-5 pb-24 pt-28 md:px-10 md:pb-32 md:pt-36">
+    <a href="/" class="inline-flex items-center gap-1.5 text-xs text-muted transition-colors hover:text-ink">
+      <Icon name="left" size={14} /> Beranda
+    </a>
+
+    <h1 data-split data-split-now class="display mt-6 max-w-[14ch] text-[clamp(2.5rem,5.8vw,4.8rem)]">
+      Nimexx untuk <span class="text-red">Android.</span>
+    </h1>
+    <p data-fade class="mt-5 max-w-[48ch] text-sm leading-relaxed text-muted md:text-base">
+      Rilis resmi v{site.apk.version} berformat APK ({site.apk.arch}). Streaming 1080p tanpa iklan, skip intro otomatis, nobar sinkron, cast ke TV lewat QR, dan mode offline.
+    </p>
+
+    <div data-fade class="mt-8 flex flex-wrap items-center gap-3">
+      <a
+        href={site.apkUrl}
+        download
+        data-track="download_apk_click"
+        data-track-loc="android_page"
+        class="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-[13px] font-medium text-paper transition-transform hover:scale-[1.03] active:scale-95"
+      >
+        <Icon name="download" size={14} /> Download APK · {site.apk.size}
+      </a>
+      <a
+        href="/ios/"
+        data-track="open_ios_guide"
+        data-track-loc="android_page"
+        class="inline-flex items-center gap-2 rounded-full border border-ink/15 px-5 py-3 text-[13px] font-medium text-ink transition-colors hover:border-ink"
+      >
+        <Icon name="phone" size={14} class="text-red" /> Pakai iPhone (iOS)?
+      </a>
+    </div>
+
+    <section class="mt-16 grid gap-10 border-t border-ink/10 pt-12 md:grid-cols-[0.75fr_1.25fr] md:gap-16" aria-labelledby="specs-title">
+      <div>
+        <p class="eyebrow mb-3 text-muted">Spesifikasi file</p>
+        <h2 id="specs-title" class="display text-[clamp(1.8rem,3.4vw,2.8rem)]">Detail unduhan.</h2>
+        <p class="mt-3 max-w-[30ch] text-xs leading-relaxed text-muted">
+          Cocokkan SHA-256 setelah mengunduh untuk memastikan file asli dan tidak terpotong.
+        </p>
+      </div>
+      <div>
+        <dl class="divide-y divide-ink/10 border-b border-ink/10">
+          {specs.map(([label, val]) => (
+            <div class="grid gap-1 py-4 sm:grid-cols-[170px_1fr] sm:gap-4">
+              <dt class="text-xs text-muted">{label}</dt>
+              <dd class="text-sm font-medium">{val}</dd>
+            </div>
+          ))}
+          <div class="grid gap-1 py-4 sm:grid-cols-[170px_1fr] sm:gap-4">
+            <dt class="text-xs text-muted">SHA-256</dt>
+            <dd class="break-all font-mono text-[11px] leading-relaxed text-ink/80">{site.apk.sha256}</dd>
+          </div>
+        </dl>
+        <p class="mt-4 text-xs text-muted">
+          Arsip rilis tersedia di <a href={site.releaseUrl} target="_blank" rel="noopener noreferrer" class="underline decoration-ink/25 underline-offset-4 hover:text-red">GitHub Releases v{site.apk.version}</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-16 grid gap-10 border-t border-ink/10 pt-12 md:grid-cols-[0.75fr_1.25fr] md:gap-16" aria-labelledby="install-title">
+      <div>
+        <p class="eyebrow mb-3 text-muted">Cara pasang</p>
+        <h2 id="install-title" class="display text-[clamp(1.8rem,3.4vw,2.8rem)]">4 langkah singkat.</h2>
+      </div>
+      <ol class="flex flex-col">
+        {installSteps.map((s, i) => (
+          <li data-fade class="flex gap-5 border-b border-ink/10 py-5 first:border-t md:gap-7">
+            <span class="pt-0.5 text-xs font-semibold tabular-nums text-red">0{i + 1}</span>
+            <div>
+              <h3 class="text-base font-medium tracking-[-0.015em]">{s.t}</h3>
+              <p class="mt-1 max-w-[52ch] text-sm leading-relaxed text-muted">{s.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="mt-16 grid gap-10 border-t border-ink/10 pt-12 md:grid-cols-[0.75fr_1.25fr] md:gap-16" aria-labelledby="changelog-title">
+      <div>
+        <p class="eyebrow mb-3 text-muted">Catatan rilis</p>
+        <h2 id="changelog-title" class="display text-[clamp(1.8rem,3.4vw,2.8rem)]">v{site.apk.version}</h2>
+      </div>
+      <div class="max-w-[56ch] text-sm leading-relaxed text-muted">
+        <p class="font-medium text-ink">Rilis perdana — {site.updatedAt}</p>
+        <ul class="mt-3 list-disc space-y-2 pl-5">
+          <li>Pemutar video 360p–1080p dengan pilihan multi-server cadangan dan tanpa iklan di dalam aplikasi.</li>
+          <li>Lewati intro otomatis dan riwayat lanjut tonton dari menit terakhir.</li>
+          <li>Fitur Nonton Bareng (Watch Party) sinkron dengan kode room dan live chat.</li>
+          <li>Cast ke Smart TV dan browser PC/laptop lewat scan QR, Chromecast, atau Miracast.</li>
+          <li>Unduhan episode untuk ditonton offline, katalog 37+ genre, serta sistem Rank & Trophy.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="mt-16 grid gap-10 border-t border-ink/10 pt-12 md:grid-cols-[0.75fr_1.25fr] md:gap-16" aria-labelledby="android-faq-title">
+      <div>
+        <p class="eyebrow mb-3 text-muted">Bantuan</p>
+        <h2 id="android-faq-title" class="display text-[clamp(1.8rem,3.4vw,2.8rem)]">Kendala umum.</h2>
+      </div>
+      <div class="flex flex-col">
+        {androidFaqs.map((f) => (
+          <details data-fade class="group border-b border-ink/10 py-5 first:border-t">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium tracking-[-0.01em] md:text-lg [&::-webkit-details-marker]:hidden">
+              {f.q}
+              <span class="grid size-8 shrink-0 place-items-center rounded-full bg-paper transition-[rotate,background-color,color] duration-300 group-open:rotate-45 group-open:bg-red group-open:text-paper">
+                <Icon name="plus" size={14} />
+              </span>
+            </summary>
+            <p class="max-w-[60ch] pt-3 text-sm leading-relaxed text-muted">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>

@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const pageTitle = 'Disclaimer & Hak Cipta — Nimexx';
+const pageDesc =
+  'Pernyataan disclaimer, penggunaan layanan pihak ketiga (Scarlet), serta prosedur laporan hak cipta/DMCA untuk nimexx.biz.id.';
+const breadcrumbs = [
+  { name: 'Beranda', url: '/' },
+  { name: 'Disclaimer', url: '/disclaimer/' },
+];
+---
+<Base title={pageTitle} description={pageDesc} home={false} breadcrumbs={breadcrumbs}>
+  <Nav />
+
+  <main class="mx-auto max-w-[760px] px-5 pb-24 pt-28 md:px-10 md:pb-32 md:pt-36">
+    <a href="/" class="inline-flex items-center gap-1.5 text-xs text-muted transition-colors hover:text-ink">
+      <Icon name="left" size={14} /> Beranda
+    </a>
+
+    <h1 data-split data-split-now class="display mt-6 text-[clamp(2.4rem,5.4vw,4.4rem)]">
+      Disclaimer & <span class="text-red">hak cipta.</span>
+    </h1>
+    <p data-fade class="mt-5 text-sm leading-relaxed text-muted md:text-base">
+      Terakhir diperbarui: {site.updatedAt}.
+    </p>
+
+    <div class="mt-12 divide-y divide-ink/10 border-y border-ink/10 text-sm leading-relaxed text-muted md:text-[15px]">
+      <section class="py-8">
+        <h2 class="text-xl font-medium tracking-[-0.025em] text-ink">1. Informasi situs & materi visual</h2>
+        <p class="mt-3">
+          Situs <strong>nimexx.biz.id</strong> adalah halaman informasi, panduan penggunaan, dan distribusi tautan rilis aplikasi Nimexx. Poster, judul anime, serta nama karakter yang tampil sebagai ilustrasi merupakan hak milik masing-masing studio, penerbit, dan pemegang lisensi aslinya.
+        </p>
+      </section>
+
+      <section class="py-8">
+        <h2 class="text-xl font-medium tracking-[-0.025em] text-ink">2. Layanan pihak ketiga di iOS (Scarlet)</h2>
+        <p class="mt-3">
+          Nimexx tidak memiliki afiliasi dan tidak mengendalikan situs <strong>usescarlet.com</strong> maupun iklan yang muncul di dalamnya. Pemasangan file unsigned IPA di perangkat iOS dilakukan atas pilihan pengguna sendiri. Sertifikat pihak ketiga dapat dicabut sewaktu-waktu oleh Apple.
+        </p>
+      </section>
+
+      <section class="py-8">
+        <h2 class="text-xl font-medium tracking-[-0.025em] text-ink">3. Keamanan berkas unduhan</h2>
+        <p class="mt-3">
+          Gunakan selalu tautan resmi di <a href="/android/" class="underline decoration-ink/25 underline-offset-4 hover:text-red">/android</a> dan <a href="/ios/" class="underline decoration-ink/25 underline-offset-4 hover:text-red">/ios</a> serta verifikasi hash SHA-256 yang tertera. Nimexx tidak bertanggung jawab atas berkas yang telah dimodifikasi ulang oleh pihak lain di luar repositori resmi.
+        </p>
+      </section>
+
+      <section class="py-8">
+        <h2 class="text-xl font-medium tracking-[-0.025em] text-ink">4. Laporan hak cipta & penghapusan konten</h2>
+        <p class="mt-3">
+          Jika Anda adalah pemilik hak cipta atau perwakilannya dan ingin meminta penghapusan aset visual, tautan, atau informasi tertentu dari situs ini, silakan ajukan laporan resmi disertai bukti kepemilikan melalui{' '}
+          <a href={site.contactUrl} target="_blank" rel="noopener noreferrer" class="underline decoration-ink/25 underline-offset-4 hover:text-red">GitHub Issues</a>
+          {site.contactEmail && (
+            <>
+              {' '}atau email <a href={`mailto:${site.contactEmail}`} class="underline decoration-ink/25 underline-offset-4 hover:text-red">{site.contactEmail}</a>
+            </>
+          )}.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <Footer />
+</Base>
