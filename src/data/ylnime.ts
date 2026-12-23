@@ -94,20 +94,38 @@ export const fallbackPopular: PopularAnimeItem[] = [
 
 let cachedPopular: Promise<PopularAnimeItem[]> | null = null;
 
+export function cleanAnimeTitle(raw: string): string {
+  return raw
+    .replace(/\s*\(fix\)\s*/gi, ' ')
+    .replace(/\s*subtitle\s+indonesia\s*/gi, ' ')
+    .replace(/\s*sub\s+indo\s*/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function formatIndonesianViews(raw: string): string {
+  const num = raw.replace(/[^\d.,]/g, '').replace(/,/g, '.');
+  return num ? `${num} tayangan` : raw;
+}
+
 /** Fetches popular anime ordered by viewer count from the YLnime REST API with a static fallback. */
 export function fetchPopularAnime(): Promise<PopularAnimeItem[]> {
   if (cachedPopular) return cachedPopular;
   cachedPopular = (async () => {
     try {
       const res = await fetch(YLNIME_POPULAR_URL, { signal: AbortSignal.timeout(5000) });
-      if (!res.ok) return fallbackPopular;
+      if (!res.ok) return fallbackPopular.map((a) => ({ ...a, title: cleanAnimeTitle(a.title), views: formatIndonesianViews(a.views) }));
       const json = (await res.json()) as { data?: PopularAnimeItem[] };
       const list = Array.isArray(json?.data)
-        ? json.data.filter((a) => a && a.title && a.thumb)
+        ? json.data
+            .filter((a) => a && a.title && a.thumb)
+            .map((a) => ({ ...a, title: cleanAnimeTitle(a.title), views: formatIndonesianViews(a.views ?? '') }))
         : [];
-      return list.length > 0 ? list : fallbackPopular;
+      return list.length > 0
+        ? list
+        : fallbackPopular.map((a) => ({ ...a, title: cleanAnimeTitle(a.title), views: formatIndonesianViews(a.views) }));
     } catch {
-      return fallbackPopular;
+      return fallbackPopular.map((a) => ({ ...a, title: cleanAnimeTitle(a.title), views: formatIndonesianViews(a.views) }));
     }
   })();
   return cachedPopular;

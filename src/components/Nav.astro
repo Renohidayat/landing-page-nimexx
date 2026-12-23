@@ -8,7 +8,7 @@ const links = [
   { href: `${prefix}#katalog`, label: 'Katalog' },
   { href: `${prefix}#streaming`, label: 'Streaming' },
   { href: `${prefix}#download`, label: 'Download' },
-  { href: '/ios', label: 'iOS', active: !isHome },
+  { href: '/ios/', label: 'iOS', active: Astro.url.pathname.startsWith('/ios') },
   { href: `${prefix}#faq`, label: 'FAQ' },
 ];
 ---
@@ -32,7 +32,7 @@ const links = [
       <a href={site.apkUrl} download data-track="download_apk_click" data-track-loc="nav" class="hidden items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[13px] font-medium text-paper transition-transform hover:scale-[1.03] active:scale-95 sm:flex">
         <Icon name="download" size={14} /> Download APK
       </a>
-      <button type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" class="grid size-10 place-items-center rounded-full bg-paper text-ink lift md:hidden">
+      <button type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" class="grid size-11 place-items-center rounded-full bg-paper text-ink lift md:hidden">
         <span class="sr-only">Buka menu</span>
         <span data-menu-icon-open><Icon name="menu" size={18} /></span>
         <span data-menu-icon-close class="hidden"><Icon name="close" size={18} /></span>

@@ -20,17 +20,17 @@ const cards = [
         Dari episode yang baru tayang hari ini sampai seri klasik puluhan episode — semuanya tertata, cepat dibuka, dan siap ditonton kapan pun.
       </p>
       <div data-fade class="mt-7 flex items-center gap-5">
-        <a href="#download" class="rounded-full bg-ink px-5 py-2.5 text-[13px] font-medium text-paper transition-transform hover:scale-[1.03]">Coba sekarang</a>
+        <a href="#download" class="inline-flex min-h-[44px] items-center rounded-full bg-ink px-5 py-2.5 text-[13px] font-medium text-paper transition-transform hover:scale-[1.03]">Coba sekarang</a>
         <a href="#fitur" class="group flex items-center gap-1 text-[13px] text-muted transition-colors hover:text-ink">Semua fitur <Icon name="arrow" size={13} class="transition-transform group-hover:rotate-45" /></a>
       </div>
     </div>
 
-    <div data-showcase-track class="relative h-[min(108vw,430px)] md:h-[560px]">
+    <div data-showcase-track class="relative h-[min(100vw,410px)] md:h-[500px]">
       {cards.map((c, i) => (
         <figure
           data-showcase-card
-          class="absolute w-[35vw] max-w-[180px] md:w-[clamp(170px,15vw,220px)] md:[left:calc(var(--i)*17%)] md:[top:calc(var(--i)*9%)]"
-          style={`--i:${i};left:${i * 15}%;top:${i * 11}%;z-index:${i + 1}`}
+          class="absolute w-[35vw] max-w-[180px] md:w-[clamp(170px,14.5vw,215px)] md:[left:calc(var(--i)*15%)] md:[top:calc(var(--i)*5.5%)]"
+          style={`--i:${i};left:${i * 15}%;top:${i * 6.5}%;z-index:${i + 1}`}
         >
           <img src={c.src} alt={c.alt} width="369" height="660" loading="lazy" decoding="async" class="lift aspect-[9/16] w-full rounded-[14px] object-cover object-top md:rounded-2xl" />
           {c.tag && <span class={`bubble -top-3 left-3 ${c.ink ? 'bubble-ink' : ''}`} data-bob={i % 2 ? 1 : -1}>{c.tag}</span>}

@@ -20,6 +20,11 @@ html.lenis, html.lenis body { height: auto; }
 
 ::selection { background: var(--color-red); color: var(--color-paper); }
 
+:is(a, button, summary):focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 3px;
+}
+
 /* Display type: medium weight, tight tracking — the reference's neo-grotesk voice */
 .display { font-weight: 500; letter-spacing: -0.045em; line-height: 1.02; }
 

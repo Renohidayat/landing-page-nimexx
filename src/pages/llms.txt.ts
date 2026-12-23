@@ -22,7 +22,7 @@ export const GET: APIRoute = ({ site: astroSite }) => {
     `- Halaman unduh Android: ${abs('/android/')}`,
     `- Panduan instalasi iOS (Scarlet): ${abs('/ios/')}`,
     `- Repositori & rilis GitHub: ${site.releaseUrl}`,
-    `- Kontak & laporan masalah: ${site.contactUrl}`,
+    `- Kontak & laporan masalah: ${site.contactEmail ? `${site.contactEmail} · ` : ''}${site.contactUrl}`,
     `- Harga: Gratis (Rp0)`,
     `- Bahasa: Indonesia (Sub Indo)`,
     '',

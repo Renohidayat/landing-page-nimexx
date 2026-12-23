@@ -1,12 +1,9 @@
 ---
 import Icon from './Icon.astro';
 import { features } from '../data/site';
-const scatter = [
-  'left-[18%] top-0', 'left-0 top-[34%]', 'left-[24%] top-[42%]',
-  'left-[52%] top-[52%]', 'left-[70%] top-[18%]', 'left-[8%] top-[80%]',
-];
+const shortLabels = ['Streaming HD', 'Nobar teman', 'Cast TV & PC', 'Rank & trophy', 'Sinopsis rapi', 'Mode offline'];
 ---
-<section id="fitur" class="relative py-24 md:py-32" aria-labelledby="fitur-title" data-features>
+<section id="fitur" class="relative py-16 md:py-24" aria-labelledby="fitur-title" data-features>
   <div class="mx-auto grid max-w-[1440px] gap-12 px-5 md:grid-cols-[0.8fr_1.2fr] md:gap-16 md:px-10">
     <div class="flex flex-col">
       <Icon name="sparkle" size={14} class="mb-5 text-red" />
@@ -14,7 +11,7 @@ const scatter = [
         Setiap episode <span class="text-muted">punya ceritanya.</span>
       </h2>
 
-      <div class="mt-6 min-h-[92px] max-w-[36ch]" aria-live="polite">
+      <div class="mt-6 min-h-[84px] max-w-[36ch]" aria-live="polite">
         {features.map((f, i) => (
           <div data-feature-detail={i} class={i === 0 ? '' : 'hidden'}>
             <p class="text-sm font-semibold">{f.title}</p>
@@ -23,17 +20,16 @@ const scatter = [
         ))}
       </div>
 
-      <div class="relative mt-8 flex flex-wrap gap-2 md:mt-14 md:block md:h-[170px] md:w-[300px]" role="group" aria-label="Pilih fitur">
+      <div class="mt-8 grid grid-cols-2 gap-2.5 md:mt-10 md:max-w-[340px]" role="group" aria-label="Pilih fitur">
         {features.map((f, i) => (
           <button
             type="button"
             data-feature-btn={i}
             aria-pressed={i === 0 ? 'true' : 'false'}
-            aria-label={f.title}
-            class={`feat-btn grid size-11 place-items-center rounded-full text-ink transition-[color,background-color,scale] duration-300 hover:bg-paper aria-pressed:bg-red aria-pressed:text-paper md:absolute ${scatter[i]}`}
-            data-bob={i % 2 ? 1 : -1}
+            class="feat-btn flex min-h-[44px] items-center gap-2.5 rounded-full bg-paper px-3.5 py-2 text-left text-xs font-medium text-ink transition-[color,background-color,transform] duration-300 hover:bg-ink hover:text-paper aria-pressed:bg-red aria-pressed:text-paper"
           >
-            <Icon name={f.icon} size={20} />
+            <Icon name={f.icon} size={16} class="shrink-0" />
+            <span class="truncate">{shortLabels[i]}</span>
           </button>
         ))}
       </div>

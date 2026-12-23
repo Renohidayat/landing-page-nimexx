@@ -33,7 +33,7 @@ const cells = Array.from({ length: 15 }, (_, i) => i);
           return (
             <figure data-spot-hero class="relative z-10 aspect-[4/5] w-[28vw] max-w-[190px] overflow-hidden rounded-[16px] bg-red md:w-[13vw]">
               <img data-ylnime-spot-top-img src={topAnime.thumb} alt={`Poster anime ${topAnime.title}`} width="560" height="840" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="absolute inset-0 h-full w-full object-cover object-top" />
-              <span class="absolute right-2 top-2 flex items-center gap-1 rounded-full bg-paper px-2 py-1 text-[8px] font-bold text-ink"><Icon name="heart" size={8} class="text-red" /> <span data-ylnime-spot-top-views>{topAnime.views}</span></span>
+              <span class="absolute right-2 top-2 flex items-center gap-1 rounded-full bg-paper px-2 py-1 text-[8px] font-bold text-ink"><Icon name="eye" size={9} class="text-red" /> <span data-ylnime-spot-top-views>{topAnime.views}</span></span>
               <span class="bubble left-2 top-[34%] !text-[8px]">#1 Trending</span>
               <figcaption class="absolute inset-x-2 bottom-2 flex items-center gap-1.5 rounded-[10px] bg-ink/70 p-1.5 text-paper backdrop-blur">
                 <img src="/logo-nimexx.png" alt="" width="16" height="16" class="size-4 rounded" />

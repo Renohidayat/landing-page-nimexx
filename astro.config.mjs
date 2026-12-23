@@ -3,13 +3,13 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 const LASTMOD_MAP = {
-  '/': '2026-12-22',
-  '/android/': '2026-12-22',
-  '/ios/': '2026-12-22',
-  '/tentang/': '2026-12-22',
-  '/privasi/': '2026-12-22',
-  '/disclaimer/': '2026-12-22',
-  '/panduan/': '2026-12-22',
+  '/': '2026-12-23',
+  '/android/': '2026-12-23',
+  '/ios/': '2026-12-23',
+  '/tentang/': '2026-12-23',
+  '/privasi/': '2026-12-23',
+  '/disclaimer/': '2026-12-23',
+  '/panduan/': '2026-12-23',
   '/panduan/cara-nobar-anime-di-hp/': '2026-12-20',
   '/panduan/cara-cast-anime-ke-smart-tv/': '2026-12-20',
   '/panduan/cara-mengatasi-scarlet-unable-to-verify/': '2026-12-20',

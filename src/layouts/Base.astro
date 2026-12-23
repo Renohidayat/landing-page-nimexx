@@ -49,6 +49,7 @@ const graph: Record<string, unknown>[] = [
     '@id': orgId,
     name: site.name,
     url: base.href,
+    email: site.contactEmail || undefined,
     logo: {
       '@type': 'ImageObject',
       url: logo.href,

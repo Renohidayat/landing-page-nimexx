@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import { posters, genres } from '../data/site';
 ---
-<section id="streaming" class="relative overflow-hidden pt-20 md:pt-28" aria-labelledby="streaming-title">
+<section id="streaming" class="relative overflow-hidden pt-16 md:pt-20" aria-labelledby="streaming-title">
   <div class="mx-auto max-w-[1440px] px-5 md:px-10">
     <img data-speed="-0.25" src={posters[4].src} alt="" aria-hidden="true" loading="lazy" decoding="async" class="lift absolute -right-6 top-6 hidden w-36 rotate-[8deg] rounded-[16px] object-cover md:block" />
 
@@ -40,7 +40,7 @@ import { posters, genres } from '../data/site';
       </div>
     </div>
 
-    <div class="mt-20 md:mt-28">
+    <div class="mt-14 md:mt-20">
       <h3 data-split class="display text-[clamp(1.6rem,2.6vw,2.4rem)]">Semua genre, <span class="text-muted">satu tempat.</span></h3>
       <p data-fade class="mt-2 max-w-[44ch] text-xs leading-relaxed text-muted">Player cepat yang mengingat menit terakhirmu, melewati intro, dan menyesuaikan kualitas dengan jaringan — untuk 37+ genre.</p>
     </div>

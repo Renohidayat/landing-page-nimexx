@@ -2,6 +2,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { initAnalytics } from './analytics';
+import { cleanAnimeTitle, formatIndonesianViews } from '../data/ylnime';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -42,18 +43,19 @@ function initAnchors() {
 function initNav() {
   const nav = $('[data-nav]');
   if (!nav) return;
-  let last = 0;
+  const sync = (y: number) => {
+    if (menuOpen) return;
+    nav.style.transform = '';
+    nav.classList.toggle('backdrop-blur-md', y > 24);
+    nav.classList.toggle('bg-bg/85', y > 24);
+    nav.classList.toggle('border-b', y > 24);
+    nav.classList.toggle('border-ink/5', y > 24);
+  };
+  sync(scrollY);
   ScrollTrigger.create({
     start: 0,
     end: 'max',
-    onUpdate: (self) => {
-      if (menuOpen) return;
-      const y = self.scroll();
-      nav.style.transform = y > 500 && y > last ? 'translateY(-110%)' : '';
-      nav.classList.toggle('backdrop-blur-md', y > 40);
-      nav.classList.toggle('bg-bg/75', y > 40);
-      last = y;
-    },
+    onUpdate: (self) => sync(self.scroll()),
   });
 }
 
@@ -74,7 +76,7 @@ function initMenu() {
     gsap.killTweensOf([sheet, ...links]);
     if (nav) {
       nav.style.transform = '';
-      nav.classList.remove('backdrop-blur-md', 'bg-bg/75');
+      nav.classList.remove('backdrop-blur-md', 'bg-bg/85', 'border-b', 'border-ink/5');
     }
     sheet.hidden = false;
     sheet.scrollTop = 0;
@@ -94,9 +96,11 @@ function initMenu() {
     setIcons(false);
     lenis?.start();
     if (nav) {
-      const scrolled = scrollY > 40;
+      const scrolled = scrollY > 24;
       nav.classList.toggle('backdrop-blur-md', scrolled);
-      nav.classList.toggle('bg-bg/75', scrolled);
+      nav.classList.toggle('bg-bg/85', scrolled);
+      nav.classList.toggle('border-b', scrolled);
+      nav.classList.toggle('border-ink/5', scrolled);
     }
     gsap.to(sheet, {
       clipPath: 'inset(0 0 100% 0)', duration: reduce ? 0 : 0.4, ease: 'expo.inOut',
@@ -373,11 +377,11 @@ function initManifesto() {
   const cards = $$('[data-stack-card]', sec);
   const W = () => cards[0].offsetWidth;
   const desk = () => innerWidth >= 768;
-  gsap.set(words, { opacity: 0.14 });
+  gsap.set(words, { opacity: 0.35 });
   const tl = gsap.timeline({
     scrollTrigger: { trigger: sec, start: 'top top', end: '+=140%', scrub: 1, pin: true, refreshPriority: 2, invalidateOnRefresh: true },
   });
-  tl.to(words, { opacity: 1, stagger: 0.05, ease: 'none', duration: 0.3 }, 0.05)
+  tl.to(words, { opacity: 1, stagger: 0.035, ease: 'none', duration: 0.22 }, 0.05)
     .fromTo(cards, { x: 0, y: 0, scale: 1.05 }, {
       x: (i) => (i - 2) * W() * (desk() ? 0.82 : 0.6) + (desk() ? innerWidth * 0.16 : 0),
       y: () => sec.offsetHeight / 2 - W() * (desk() ? 0.62 : 0.72),
@@ -414,8 +418,8 @@ function initFeatures() {
     scrollTrigger: { trigger: $('[data-feature-grid]', sec), start: 'top 95%', end: 'top 40%', scrub: 1 },
   });
   gsap.from($$('.feat-btn', sec), {
-    scale: 0, rotation: -40, duration: 0.9, ease: 'back.out(2)', stagger: { each: 0.06, from: 'random' },
-    scrollTrigger: { trigger: sec, start: 'top 60%', once: true },
+    y: 16, opacity: 0, duration: 0.55, ease: 'expo.out', stagger: 0.05, clearProps: 'transform,opacity',
+    scrollTrigger: { trigger: sec, start: 'top 65%', once: true },
   });
 }
 
@@ -531,36 +535,41 @@ async function initRealtimePopular() {
       const idx = Number(img.dataset.ylnimeHeroAnime);
       const item = list[idx];
       if (!item) return;
+      const cleanTitle = cleanAnimeTitle(item.title!);
       img.src = item.thumb!;
-      img.alt = `Poster anime ${item.title}`;
+      img.alt = `Poster anime ${cleanTitle}`;
     });
 
     $$('[data-ylnime-rail-item]').forEach((el) => {
       const idx = Number(el.dataset.ylnimeRailItem);
       const item = list[idx];
       if (!item) return;
+      const cleanTitle = cleanAnimeTitle(item.title!);
+      const viewsLabel = formatIndonesianViews(item.views ?? '');
       const img = $<HTMLImageElement>('[data-ylnime-rail-img]', el);
       const title = $('[data-ylnime-rail-title]', el);
       const meta = $('[data-ylnime-rail-meta]', el);
       if (img) {
         img.src = item.thumb!;
-        img.alt = `Poster anime ${item.title}`;
+        img.alt = `Poster anime ${cleanTitle}`;
       }
-      if (title) title.textContent = item.title!;
-      if (meta) meta.textContent = `#${item.rank ?? idx + 1} Terpopuler · ${item.views ?? ''}`;
+      if (title) title.textContent = cleanTitle;
+      if (meta) meta.textContent = viewsLabel ? `#${item.rank ?? idx + 1} Terpopuler · ${viewsLabel}` : `#${item.rank ?? idx + 1} Terpopuler`;
     });
 
     const top = list[0];
     if (top) {
+      const cleanTopTitle = cleanAnimeTitle(top.title!);
+      const topViewsLabel = formatIndonesianViews(top.views ?? '');
       const topImg = $<HTMLImageElement>('[data-ylnime-spot-top-img]');
       const topViews = $('[data-ylnime-spot-top-views]');
       const topTitle = $('[data-ylnime-spot-top-title]');
       if (topImg) {
         topImg.src = top.thumb!;
-        topImg.alt = `Poster anime ${top.title}`;
+        topImg.alt = `Poster anime ${cleanTopTitle}`;
       }
-      if (topViews && top.views) topViews.textContent = top.views;
-      if (topTitle) topTitle.textContent = top.title!;
+      if (topViews && topViewsLabel) topViews.textContent = topViewsLabel;
+      if (topTitle) topTitle.textContent = cleanTopTitle;
     }
 
     $$<HTMLImageElement>('[data-ylnime-spot-anime]').forEach((img) => {
@@ -579,6 +588,7 @@ async function initRealtimePopular() {
 initAnalytics();
 initRealtimePopular();
 initScroll();
+initNav();
 initMenu();
 initAnchors();
 initFeatures();
@@ -589,7 +599,6 @@ if (reduce) {
   $$('[data-split]').forEach((el) => (el.style.visibility = 'visible'));
 } else {
   const mm = gsap.matchMedia();
-  initNav();
   initSplits();
   initHero();
   initShowcase(mm);

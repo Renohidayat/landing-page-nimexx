@@ -22,8 +22,8 @@ export const site = {
   githubUrl: 'https://github.com/Renohidayat/landing-page-nimexx',
   releaseUrl: 'https://github.com/Renohidayat/landing-page-nimexx/releases/tag/v1.0.0',
   contactUrl: 'https://github.com/Renohidayat/landing-page-nimexx/issues',
-  contactEmail: '',
-  updatedAt: '2026-12-22',
+  contactEmail: 'nimexx45@gmail.com',
+  updatedAt: '2026-12-23',
 };
 
 export type Poster = { src: string; title: string; genre: string; eps: string };

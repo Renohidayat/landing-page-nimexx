@@ -58,61 +58,76 @@ const band = (seed: number, bandIdx: number) =>
 const bands = [band(1, 0), band(4, 1)];
 ---
 <section id="katalog" aria-labelledby="katalog-title">
-  <div data-crowd class="relative flex min-h-[100svh] flex-col justify-between overflow-hidden py-10">
-    {bands.map((tiles, b) => (
-      <div data-crowd-band={b} class="relative h-[26svh] w-[120%] -translate-x-[8%] md:h-[30vh]" aria-hidden="true">
-        {tiles.map((t) => (
-          <img
-            data-crowd-tile
-            data-speed={t.speed}
-            src={t.src}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            class={`lift absolute aspect-square rounded-[12px] object-cover md:rounded-[14px] ${t.desk ? 'hidden md:block' : ''}`}
-            style={`left:${t.left.toFixed(1)}%;top:${b ? t.top : 60 - t.top}%;width:clamp(${t.size - 8}px,${(t.size / 14).toFixed(1)}vw,${t.size + 22}px);object-position:${t.pos}`}
-          />
-        ))}
-      </div>
-    ))}
-    <div class="absolute inset-0 grid place-items-center px-6">
-      <div class="text-center">
-        <Icon name="sparkle" size={14} class="mx-auto mb-4 text-red" />
-        <h2 id="katalog-title" data-split class="display mx-auto max-w-[13ch] text-[clamp(2.2rem,4.4vw,4rem)]">
-          Temukan anime-mu <span class="text-muted">di antara 37+ genre.</span>
-        </h2>
-        <p data-fade class="mx-auto mt-4 max-w-[34ch] text-xs leading-relaxed text-muted md:text-sm">Jadwal rilis harian, daftar A–Z, dan filter genre yang bikin pencarian judul cuma butuh beberapa detik.</p>
-      </div>
+  <div data-crowd class="relative flex flex-col justify-between overflow-hidden py-12 md:py-16">
+    <div data-crowd-band={0} class="pointer-events-none relative h-[22svh] w-[120%] -translate-x-[8%] md:h-[24vh]" aria-hidden="true">
+      {bands[0].map((t) => (
+        <img
+          data-crowd-tile
+          data-speed={t.speed}
+          src={t.src}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          class={`lift pointer-events-none absolute aspect-square rounded-[12px] object-cover md:rounded-[14px] ${t.desk ? 'hidden md:block' : ''}`}
+          style={`left:${t.left.toFixed(1)}%;top:${(52 - t.top * 0.72).toFixed(1)}%;width:clamp(${t.size - 10}px,${(t.size / 15).toFixed(1)}vw,${t.size + 16}px);object-position:${t.pos}`}
+        />
+      ))}
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-[1440px] px-6 py-10 text-center md:py-12">
+      <Icon name="sparkle" size={14} class="mx-auto mb-4 text-red" />
+      <h2 id="katalog-title" data-split class="display mx-auto max-w-[13ch] text-[clamp(2.2rem,4.4vw,4rem)]">
+        Temukan anime-mu <span class="text-muted">di antara 37+ genre.</span>
+      </h2>
+      <p data-fade class="mx-auto mt-4 max-w-[36ch] text-xs leading-relaxed text-muted md:text-sm">Jadwal rilis harian, daftar A–Z, dan filter genre yang bikin pencarian judul cuma butuh beberapa detik.</p>
+    </div>
+
+    <div data-crowd-band={1} class="pointer-events-none relative h-[22svh] w-[120%] -translate-x-[8%] md:h-[24vh]" aria-hidden="true">
+      {bands[1].map((t) => (
+        <img
+          data-crowd-tile
+          data-speed={t.speed}
+          src={t.src}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          class={`lift pointer-events-none absolute aspect-square rounded-[12px] object-cover md:rounded-[14px] ${t.desk ? 'hidden md:block' : ''}`}
+          style={`left:${t.left.toFixed(1)}%;top:${(t.top * 0.72).toFixed(1)}%;width:clamp(${t.size - 10}px,${(t.size / 15).toFixed(1)}vw,${t.size + 16}px);object-position:${t.pos}`}
+        />
+      ))}
     </div>
   </div>
 
-  <div class="mx-auto max-w-[1440px] px-5 py-16 md:px-10 md:py-24">
+  <div class="mx-auto max-w-[1440px] px-5 py-14 md:px-10 md:py-20">
     <div class="grid gap-8 md:grid-cols-[300px_1fr] md:gap-10">
       <div class="flex flex-col">
         <p class="eyebrow mb-4 text-ink">Musim ini · <span class="text-red">terpopuler</span></p>
         <h3 data-split class="display max-w-[9ch] text-[clamp(2.2rem,4vw,3.6rem)]">Lagi rame ditonton.</h3>
         <p data-fade class="mt-4 max-w-[30ch] text-xs leading-relaxed text-muted">Judul yang paling banyak diputar minggu ini, lengkap dengan Sub Indo dan episode terbaru.</p>
         <div class="mt-6 flex gap-2 md:mt-auto">
-          <button type="button" data-rail-prev class="grid size-10 place-items-center rounded-full bg-paper text-ink transition-transform hover:scale-105" aria-label="Geser ke kiri"><Icon name="left" size={16} /></button>
-          <button type="button" data-rail-next class="grid size-10 place-items-center rounded-full bg-ink text-paper transition-transform hover:scale-105" aria-label="Geser ke kanan"><Icon name="right" size={16} /></button>
+          <button type="button" data-rail-prev class="grid size-11 place-items-center rounded-full bg-paper text-ink transition-transform hover:scale-105" aria-label="Geser ke kiri"><Icon name="left" size={16} /></button>
+          <button type="button" data-rail-next class="grid size-11 place-items-center rounded-full bg-ink text-paper transition-transform hover:scale-105" aria-label="Geser ke kanan"><Icon name="right" size={16} /></button>
         </div>
       </div>
 
-      <div class="min-w-0">
+      <div class="relative min-w-0">
         <div class="mb-4 hidden justify-end md:flex">
-          <a href="#download" class="rounded-full bg-red px-4 py-1.5 text-[12px] font-semibold text-paper transition-transform hover:scale-105">Tonton di aplikasi</a>
+          <a href="#download" class="inline-flex min-h-[44px] items-center rounded-full bg-red px-4 py-1.5 text-[12px] font-semibold text-paper transition-transform hover:scale-105">Tonton di aplikasi</a>
         </div>
-        <ul data-rail class="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 md:mx-0 md:gap-4 md:scroll-px-0 md:px-0">
-          {popular.map((p, idx) => (
-            <li data-rail-item data-ylnime-rail-item={idx} class="group w-[58vw] max-w-[240px] shrink-0 snap-start md:w-[22%]">
-              <div class="overflow-hidden rounded-[14px]">
-                <img data-ylnime-rail-img src={p.thumb} alt={`Poster anime ${p.title}`} width="560" height="840" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="aspect-square w-full object-cover object-top transition-[scale] duration-700 group-hover:scale-105" />
-              </div>
-              <p data-ylnime-rail-title class="mt-3 truncate text-[13px] font-semibold">{p.title}</p>
-              <p data-ylnime-rail-meta class="text-xs text-muted">#{p.rank} Terpopuler · {p.views}</p>
-            </li>
-          ))}
-        </ul>
+        <div class="relative">
+          <ul data-rail class="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pr-12 md:mx-0 md:gap-4 md:scroll-px-0 md:px-0 md:pr-14">
+            {popular.map((p, idx) => (
+              <li data-rail-item data-ylnime-rail-item={idx} class="group w-[58vw] max-w-[240px] shrink-0 snap-start md:w-[22%]">
+                <div class="overflow-hidden rounded-[14px]">
+                  <img data-ylnime-rail-img src={p.thumb} alt={`Poster anime ${p.title}`} width="560" height="840" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="aspect-square w-full object-cover object-top transition-[scale] duration-700 group-hover:scale-105" />
+                </div>
+                <p data-ylnime-rail-title class="mt-3 truncate text-[13px] font-semibold">{p.title}</p>
+                <p data-ylnime-rail-meta class="text-xs text-muted">#{p.rank} Terpopuler · {p.views}</p>
+              </li>
+            ))}
+          </ul>
+          <div class="pointer-events-none absolute inset-y-0 right-0 hidden w-16 bg-gradient-to-l from-bg to-transparent md:block" aria-hidden="true"></div>
+        </div>
         <div class="mt-6 h-px w-full bg-ink/10"><div data-rail-bar class="h-[2px] w-1/4 -translate-y-px bg-ink transition-[translate] duration-300"></div></div>
       </div>
     </div>

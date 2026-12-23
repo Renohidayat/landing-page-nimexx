@@ -4,23 +4,24 @@ import { posters, site } from '../data/site';
 ---
 <section class="mx-auto grid max-w-[1440px] gap-4 px-5 pt-4 md:grid-cols-2 md:px-10" aria-label="Mulai dengan Nimexx">
   <article data-closing class="relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-[22px] bg-red p-6 text-paper md:aspect-[1/1.02] md:rounded-[28px] md:p-8">
-    <img data-closing-img src={posters[0].src} alt="Poster anime Neon Ronin" width="560" height="840" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full scale-110 object-cover object-top" />
+    <img data-closing-img src={posters[0].src} alt="Ilustrasi anime Neon Ronin" width="560" height="840" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full scale-110 object-cover object-top" />
     <div class="absolute inset-0 bg-gradient-to-t from-red via-red/40 to-transparent"></div>
     <div class="relative">
       <Icon name="users" size={16} />
       <h2 data-split class="display mt-3 max-w-[9ch] text-[clamp(2rem,3.6vw,3.2rem)]">Nobar bareng teman baru.</h2>
       <p class="mt-3 max-w-[32ch] text-xs leading-relaxed text-paper/85">Buat room, bagikan kode, dan tonton sinkron sambil ngobrol di chat langsung.</p>
-      <a href="#download" class="mt-5 inline-flex rounded-full bg-paper px-4 py-2 text-xs font-semibold text-ink transition-transform hover:scale-105">Buat room</a>
+      <a href="#download" class="mt-5 inline-flex min-h-[44px] items-center rounded-full bg-paper px-5 py-2.5 text-xs font-semibold text-ink transition-transform hover:scale-105">Download & buat room</a>
     </div>
   </article>
 
-  <article data-closing class="relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-[22px] bg-paper p-6 md:aspect-[1/1.02] md:rounded-[28px] md:p-8">
-    <img data-closing-img src={posters[2].src} alt="Poster anime Sakura di Stasiun Terakhir" width="560" height="840" loading="lazy" decoding="async" class="absolute right-0 top-0 h-[70%] w-[78%] scale-110 object-cover [mask-image:linear-gradient(200deg,#000_45%,transparent_85%)]" />
+  <article data-closing class="relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-[22px] bg-ink p-6 text-paper md:aspect-[1/1.02] md:rounded-[28px] md:p-8">
+    <img data-closing-img src={posters[2].src} alt="Ilustrasi anime Sakura di Stasiun Terakhir" width="560" height="840" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full scale-110 object-cover object-top" />
+    <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-transparent"></div>
     <div class="relative">
       <Icon name="download" size={16} class="text-red" />
       <h2 data-split class="display mt-3 max-w-[9ch] text-[clamp(2rem,3.6vw,3.2rem)]">Koleksi offline-mu.</h2>
-      <p class="mt-3 max-w-[32ch] text-xs leading-relaxed text-muted">Unduh episode favorit, simpan di Koleksi, dan tonton di mana saja tanpa sinyal.</p>
-      <a href={site.apkUrl} download class="mt-5 inline-flex rounded-full bg-ink px-4 py-2 text-xs font-semibold text-paper transition-transform hover:scale-105">Download APK</a>
+      <p class="mt-3 max-w-[32ch] text-xs leading-relaxed text-paper/85">Unduh episode favorit, simpan di Koleksi, dan tonton di mana saja tanpa sinyal.</p>
+      <a href={site.apkUrl} download data-track="download_apk_click" data-track-loc="closing_card" class="mt-5 inline-flex min-h-[44px] items-center rounded-full bg-paper px-5 py-2.5 text-xs font-semibold text-ink transition-transform hover:scale-105">Download APK</a>
     </div>
   </article>
 </section>

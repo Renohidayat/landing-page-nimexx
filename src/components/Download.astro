@@ -7,10 +7,9 @@ const steps = [
   { t: 'Buka & mulai nonton', d: 'Masuk ke Nimexx dan pilih anime pertamamu.' },
 ];
 const [sizeNum, sizeUnit] = site.apk.size.split(' ');
-const [vMain, vPatch] = [site.apk.version.split('.').slice(0, 2).join('.'), '.' + site.apk.version.split('.')[2]];
 const minNum = site.apk.minAndroid.replace('Android ', '');
 ---
-<section id="download" class="relative overflow-hidden py-24 md:py-32" aria-labelledby="download-title">
+<section id="download" class="relative overflow-hidden py-16 md:py-24" aria-labelledby="download-title">
   <div class="mx-auto grid max-w-[1440px] items-center gap-14 px-5 md:grid-cols-2 md:px-10">
     <div>
       <Icon name="download" size={14} class="mb-5 text-red" />
@@ -37,24 +36,26 @@ const minNum = site.apk.minAndroid.replace('Android ', '');
     </div>
 
     <div data-apk class="relative flex items-center justify-center py-6">
-      <div data-apk-card="-1" class="lift relative z-0 -mr-4 flex w-[31%] max-w-[180px] flex-col rounded-[16px] bg-paper p-4 md:p-5">
+      <div data-apk-card="-1" class="lift relative z-0 -mr-3 flex w-[31%] max-w-[180px] flex-col rounded-[16px] bg-paper p-4 md:p-5">
         <span class="text-[11px] text-muted">Minimum</span>
-        <p class="mt-1 flex items-start text-[clamp(1.6rem,3.4vw,2.6rem)] font-medium leading-none tracking-[-0.05em]"><span class="mr-0.5 mt-1 text-[10px] tracking-normal">Android</span>{minNum}</p>
-        <span class="mt-6 text-[10px] text-muted">Kompatibel luas</span>
+        <p class="mt-1.5 text-[clamp(1.25rem,2.4vw,2rem)] font-medium leading-none tracking-[-0.04em]">{minNum}</p>
+        <span class="mt-1 text-[11px] font-medium text-ink/70">Android</span>
+        <span class="mt-5 text-[10px] text-muted">Kompatibel luas</span>
       </div>
 
-      <a data-apk-card="0" href={site.apkUrl} download data-track="download_apk_click" data-track-loc="download_card" class="group lift relative z-10 flex w-[36%] max-w-[210px] -translate-y-4 flex-col rounded-[18px] bg-red p-4 text-paper transition-transform hover:-translate-y-6 md:p-5">
-        <span class="flex items-center justify-between text-[11px] text-paper/80">Ukuran <span class="rounded-full bg-paper px-2 py-0.5 text-[9px] font-bold text-red">Gratis</span></span>
-        <p class="mt-1 flex items-start text-[clamp(2rem,4.2vw,3.2rem)] font-medium leading-none tracking-[-0.05em]">{sizeNum}<span class="ml-0.5 mt-1 text-xs tracking-normal">{sizeUnit}</span></p>
-        <span class="mt-6 flex items-center justify-between rounded-full bg-ink px-3 py-2 text-[11px] font-semibold">
+      <a data-apk-card="0" href={site.apkUrl} download data-track="download_apk_click" data-track-loc="download_card" class="group lift relative z-10 flex w-[38%] max-w-[220px] -translate-y-3 flex-col rounded-[18px] bg-red p-4 text-paper transition-transform hover:-translate-y-5 md:p-5">
+        <span class="flex items-center justify-between text-[11px] text-paper/85">Ukuran <span class="rounded-full bg-paper px-2 py-0.5 text-[9px] font-bold text-red">Gratis</span></span>
+        <p class="mt-1.5 text-[clamp(1.7rem,3.4vw,2.6rem)] font-medium leading-none tracking-[-0.04em]">{sizeNum} <span class="text-xs font-semibold tracking-normal">{sizeUnit}</span></p>
+        <span class="mt-5 flex min-h-[44px] items-center justify-between rounded-full bg-ink px-3.5 py-2 text-[11px] font-semibold">
           Download APK <Icon name="arrow" size={12} class="transition-transform group-hover:rotate-45" />
         </span>
       </a>
 
-      <div data-apk-card="1" class="lift relative z-0 -ml-4 flex w-[31%] max-w-[180px] flex-col rounded-[16px] bg-paper p-4 md:p-5">
+      <div data-apk-card="1" class="lift relative z-0 -ml-3 flex w-[31%] max-w-[180px] flex-col rounded-[16px] bg-paper p-4 md:p-5">
         <span class="text-[11px] text-muted">Versi terbaru</span>
-        <p class="mt-1 flex items-start text-[clamp(1.6rem,3.4vw,2.6rem)] font-medium leading-none tracking-[-0.05em]"><span class="mr-0.5 mt-1 text-[10px] tracking-normal">v</span>{vMain}<span class="ml-0.5 mt-1 text-xs tracking-normal">{vPatch}</span></p>
-        <span class="mt-6 text-[10px] text-muted">Pembaruan rutin</span>
+        <p class="mt-1.5 text-[clamp(1.25rem,2.4vw,2rem)] font-medium leading-none tracking-[-0.04em]">v{site.apk.version}</p>
+        <span class="mt-1 text-[11px] font-medium text-ink/70">Rilis stabil</span>
+        <span class="mt-5 text-[10px] text-muted">Pembaruan rutin</span>
       </div>
     </div>
   </div>
