@@ -180,7 +180,7 @@ const faqs = [
               <p class="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                 {item.studio} · {item.genre}
               </p>
-              <p class="mt-4 flex-1 text-sm leading-relaxed text-ink/75">{item.note}</p>
+              <p data-anime-note class="mt-4 flex-1 text-sm leading-relaxed text-ink/75">{item.note}</p>
               </div>
             </article>
           ))
@@ -320,7 +320,7 @@ const faqs = [
     (async () => {
       const cards = document.querySelectorAll('[data-anime]');
       if (!cards.length) return;
-      const query = `query { Page(page: 1, perPage: 50) { media(season: WINTER, seasonYear: 2027, type: ANIME, sort: POPULARITY_DESC) { title { romaji english } startDate { year month day } coverImage { extraLarge large } } } }`;
+      const query = `query { Page(page: 1, perPage: 50) { media(season: WINTER, seasonYear: 2027, type: ANIME, sort: POPULARITY_DESC) { title { romaji english } startDate { year month day } coverImage { extraLarge large } description(asHtml: false) } } }`;
       try {
         const res = await fetch('https://graphql.anilist.co', {
           method: 'POST',
@@ -347,6 +347,29 @@ const faqs = [
           const dateEl = card.querySelector('[data-anime-date]');
           if (dateEl && sd?.year && sd?.month && sd?.day) {
             dateEl.textContent = `${sd.day} ${months[sd.month - 1]} ${sd.year}`;
+          }
+          const noteEl = card.querySelector('[data-anime-note]');
+          const raw = (hit.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+          if (noteEl && raw) {
+            const short = raw.length > 320 ? raw.slice(0, 317).trimEnd() + '…' : raw;
+            const cacheKey = 'nimexx-synopsis-' + name;
+            try {
+              const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+              if (cached && Date.now() - cached.at < 7 * 24 * 3600 * 1000 && cached.src === short) {
+                noteEl.textContent = cached.text;
+                return;
+              }
+            } catch {}
+            fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(short) + '&langpair=en|id')
+              .then((r) => (r.ok ? r.json() : null))
+              .then((t) => {
+                const text = t?.responseData?.translatedText;
+                if (text && !/QUERY LENGTH LIMIT|INVALID/i.test(text)) {
+                  noteEl.textContent = text;
+                  try { localStorage.setItem(cacheKey, JSON.stringify({ at: Date.now(), src: short, text })); } catch {}
+                }
+              })
+              .catch(() => {});
           }
         });
       } catch {
