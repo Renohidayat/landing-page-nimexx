@@ -2,6 +2,23 @@
   "framework": "astro",
   "buildCommand": "astro build",
   "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/harga-pembuatan-website", "destination": "/", "statusCode": 301 },
+    { "source": "/harga-pembuatan-website/", "destination": "/", "statusCode": 301 },
+    { "source": "/harga-website", "destination": "/", "statusCode": 301 },
+    { "source": "/harga-website/", "destination": "/", "statusCode": 301 },
+    { "source": "/cek-harga-website", "destination": "/", "statusCode": 301 },
+    { "source": "/cek-harga-website/", "destination": "/", "statusCode": 301 },
+    { "source": "/paket-website", "destination": "/", "statusCode": 301 },
+    { "source": "/paket-website/", "destination": "/", "statusCode": 301 },
+    { "source": "/layanan", "destination": "/", "statusCode": 301 },
+    { "source": "/layanan/", "destination": "/", "statusCode": 301 },
+    { "source": "/portofolio", "destination": "/", "statusCode": 301 },
+    { "source": "/portofolio/", "destination": "/", "statusCode": 301 },
+    { "source": "/blog", "destination": "/", "statusCode": 301 },
+    { "source": "/blog/", "destination": "/", "statusCode": 301 },
+    { "source": "/blog/:path*", "destination": "/", "statusCode": 301 }
+  ],
   "headers": [
     {
       "source": "/(.*)",
