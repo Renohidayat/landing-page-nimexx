@@ -354,7 +354,7 @@ const faqs = [
           }
           const noteEl = card.querySelector('[data-anime-note]');
           const raw = (a.synopsis || '').replace(/\s+/g, ' ').trim();
-          if (noteEl && raw && raw.length > 40) {
+          if (noteEl && raw && raw.length > 160) {
             const short = raw.length > 320 ? raw.slice(0, 317).trimEnd() + '…' : raw;
             const cacheKey = 'nimexx-synopsis-' + target;
             let done = false;
