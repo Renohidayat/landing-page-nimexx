@@ -315,65 +315,66 @@ const faqs = [
 
   <Footer />
   <script is:inline>
-    // Auto-update: ambil jadwal & cover terbaru dari AniList setiap halaman dibuka.
-    // Konten statis di atas tetap jadi cadangan SEO bila API tidak terjangkau.
+    // Auto-update: jadwal, cover, dan sinopsis terbaru dari database Kitsu,
+    // diambil otomatis setiap halaman dibuka. Konten statis jadi cadangan SEO.
     (async () => {
       const cards = document.querySelectorAll('[data-anime]');
       if (!cards.length) return;
-      const query = `query { Page(page: 1, perPage: 50) { media(season: WINTER, seasonYear: 2027, type: ANIME, sort: POPULARITY_DESC) { title { romaji english } startDate { year month day } coverImage { extraLarge large } description(asHtml: false) } } }`;
-      try {
-        const res = await fetch('https://graphql.anilist.co', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ query }),
-        });
-        if (!res.ok) return;
-        const json = await res.json();
-        const media = json?.data?.Page?.media ?? [];
-        const norm = (t) => (t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-        const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-        cards.forEach((card) => {
-          const name = norm(card.getAttribute('data-anime'));
-          const hit = media.find((m) => {
-            const en = norm(m.title?.english);
-            const ro = norm(m.title?.romaji);
-            return (en && (name.includes(en) || en.includes(name))) || (ro && name.includes(ro));
-          });
-          if (!hit) return;
+      const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+      const norm = (t) => (t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      for (const card of cards) {
+        const name = card.getAttribute('data-anime') || '';
+        try {
+          const url = 'https://kitsu.io/api/edge/anime?filter[text]=' + encodeURIComponent(name) + '&page[limit]=5';
+          const res = await fetch(url, { headers: { Accept: 'application/vnd.api+json' } });
+          if (!res.ok) continue;
+          const json = await res.json();
+          const list = json?.data ?? [];
+          const target = norm(name);
+          const hit = list.find((m) => {
+            const a = m.attributes || {};
+            const titles = [a.canonicalTitle, a.titles?.en, a.titles?.en_jp].map(norm);
+            return titles.some((t) => t && (target.includes(t) || t.includes(target)));
+          }) || list[0];
+          if (!hit) continue;
+          const a = hit.attributes || {};
           const img = card.querySelector('img');
-          const cover = hit.coverImage?.extraLarge || hit.coverImage?.large;
+          const cover = a.posterImage?.large || a.posterImage?.medium;
           if (img && cover) img.src = cover;
-          const sd = hit.startDate;
           const dateEl = card.querySelector('[data-anime-date]');
-          if (dateEl && sd?.year && sd?.month && sd?.day) {
-            dateEl.textContent = `${sd.day} ${months[sd.month - 1]} ${sd.year}`;
+          if (dateEl && a.startDate) {
+            const [y, mo, d] = a.startDate.split('-').map(Number);
+            if (y && mo && d) dateEl.textContent = `${d} ${months[mo - 1]} ${y}`;
           }
           const noteEl = card.querySelector('[data-anime-note]');
-          const raw = (hit.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-          if (noteEl && raw) {
+          const raw = (a.synopsis || '').replace(/\s+/g, ' ').trim();
+          if (noteEl && raw && raw.length > 40) {
             const short = raw.length > 320 ? raw.slice(0, 317).trimEnd() + '…' : raw;
-            const cacheKey = 'nimexx-synopsis-' + name;
+            const cacheKey = 'nimexx-synopsis-' + target;
+            let done = false;
             try {
               const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
               if (cached && Date.now() - cached.at < 7 * 24 * 3600 * 1000 && cached.src === short) {
                 noteEl.textContent = cached.text;
-                return;
+                done = true;
               }
             } catch {}
-            fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(short) + '&langpair=en|id')
-              .then((r) => (r.ok ? r.json() : null))
-              .then((t) => {
-                const text = t?.responseData?.translatedText;
-                if (text && !/QUERY LENGTH LIMIT|INVALID/i.test(text)) {
-                  noteEl.textContent = text;
-                  try { localStorage.setItem(cacheKey, JSON.stringify({ at: Date.now(), src: short, text })); } catch {}
-                }
-              })
-              .catch(() => {});
+            if (!done) {
+              fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(short) + '&langpair=en|id')
+                .then((r) => (r.ok ? r.json() : null))
+                .then((t) => {
+                  const text = t?.responseData?.translatedText;
+                  if (text && !/QUERY LENGTH LIMIT|INVALID/i.test(text)) {
+                    noteEl.textContent = text;
+                    try { localStorage.setItem(cacheKey, JSON.stringify({ at: Date.now(), src: short, text })); } catch {}
+                  }
+                })
+                .catch(() => {});
+            }
           }
-        });
-      } catch {
-        /* diam saja: konten statis tetap tampil */
+        } catch {
+          /* diam saja: konten statis tetap tampil */
+        }
       }
     })();
   </script>
