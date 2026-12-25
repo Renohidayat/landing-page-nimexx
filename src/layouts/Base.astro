@@ -41,7 +41,7 @@ const logo = new URL('/logo-nimexx.png', base);
 const orgId = new URL('/#organization', base).href;
 const websiteId = new URL('/#website', base).href;
 const appId = new URL('/#app', base).href;
-const gaId = import.meta.env.PUBLIC_GA_ID;
+const gaId = import.meta.env.PUBLIC_GA_ID ?? 'G-QQ2RVECNGG';
 
 const graph: Record<string, unknown>[] = [
   {
