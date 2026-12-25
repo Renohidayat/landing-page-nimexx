@@ -17,7 +17,8 @@
     { "source": "/portofolio/", "destination": "/", "statusCode": 301 },
     { "source": "/blog", "destination": "/", "statusCode": 301 },
     { "source": "/blog/", "destination": "/", "statusCode": 301 },
-    { "source": "/blog/:path*", "destination": "/", "statusCode": 301 }
+    { "source": "/blog/:path*", "destination": "/", "statusCode": 301 },
+    { "source": "/blog/:path*/", "destination": "/", "statusCode": 301 }
   ],
   "headers": [
     {
