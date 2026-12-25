@@ -313,4 +313,196 @@ export const guides: Guide[] = [
       track: 'download_apk_click',
     },
   },
+  {
+    slug: 'cara-nonton-anime-hemat-kuota',
+    title: 'Cara nonton anime hemat kuota di HP',
+    seoTitle: 'Cara Nonton Anime Hemat Kuota di HP Tanpa Mengorbankan Sub Indo — Nimexx',
+    description:
+      'Nonton anime Sub Indo tetap jalan meski kuota mepet: atur resolusi 360p, unduh episode saat Wi-Fi, dan hindari streaming ulang yang boros data.',
+    category: 'Tips',
+    readTime: '2 menit',
+    datePublished: '2026-12-25',
+    dateModified: '2026-12-25',
+    lead: 'Kuota menipis bukan berarti maraton harus berhenti. Yang bikin boros biasanya bukan animenya, tapi resolusi yang terlalu tinggi untuk layar HP dan episode yang di-streaming berulang-ulang.',
+    sections: [
+      {
+        heading: 'Turunkan resolusi ke 360p atau 480p',
+        body: [
+          'Di pemutar Nimexx tersedia pilihan kualitas 360p sampai 1080p. Untuk layar HP, 480p sudah tajam dan teks subtitle tetap jelas; 360p cocok saat sinyal lemah atau kuota tinggal sedikit.',
+          'Resolusi 720p–1080p simpan untuk Wi-Fi atau saat menonton di TV. Mengganti kualitas bisa dilakukan langsung dari pemutar tanpa mengulang episode dari awal.',
+        ],
+      },
+      {
+        heading: 'Unduh dulu saat ada Wi-Fi, tonton offline',
+        body: [
+          'Cara paling hemat tetap yang paling sederhana: unduh episode saat terhubung Wi-Fi, lalu tonton dari menu Koleksi tanpa koneksi sama sekali. Mode offline ini juga menyelamatkan saat perjalanan atau sinyal hilang.',
+        ],
+        steps: [
+          'Sambungkan HP ke Wi-Fi.',
+          'Buka episode yang ingin ditonton, ketuk tombol Unduh.',
+          'Pilih kualitas 480p atau 720p agar file tidak terlalu besar.',
+          'Tonton dari menu Koleksi → Unduhan tanpa memakai kuota seluler.',
+        ],
+      },
+      {
+        heading: 'Hindari kebiasaan yang diam-diam boros',
+        body: [
+          'Jangan biarkan episode terputar saat kamu tertidur, dan jangan streaming ulang episode yang sama — simpan di Koleksi atau unduh sekali saja.',
+          'Fitur skip intro otomatis juga membantu: kamu tidak membuang data untuk menonton opening yang sama di setiap episode.',
+        ],
+      },
+      {
+        heading: 'Pertanyaan yang sering ditanyakan',
+        body: [
+          'Apakah 360p masih enak ditonton? Di layar HP masih nyaman, terutama untuk anime dengan garis gambar tegas, dan subtitle Indonesia tetap terbaca jelas.',
+          'Lebih hemat streaming 360p atau download? Download saat Wi-Fi selalu menang karena kuota seluler tidak terpakai sama sekali saat menonton.',
+        ],
+      },
+    ],
+    cta: {
+      label: 'Download APK Android',
+      href: '/android/',
+      track: 'download_apk_click',
+    },
+  },
+  {
+    slug: 'cara-mengatasi-anime-buffering',
+    title: 'Cara mengatasi anime buffering terus di HP',
+    seoTitle: 'Anime Buffering Terus? Cara Mengatasinya di HP — Nimexx',
+    description:
+      'Episode anime berhenti-berhenti saat diputar? Coba ganti server, turunkan resolusi, dan cek jaringan dengan langkah sederhana ini di Nimexx.',
+    category: 'Tips',
+    readTime: '2 menit',
+    datePublished: '2026-12-25',
+    dateModified: '2026-12-25',
+    lead: 'Lagi seru-serunya, video berhenti dan lingkaran loading muncul. Buffering biasanya bukan karena HP kamu lemah, tapi karena jalur data antara server dan HP sedang padat.',
+    sections: [
+      {
+        heading: 'Ganti server di pemutar',
+        body: [
+          'Nimexx menyediakan multi-server untuk setiap episode. Kalau satu server terasa lambat, buka pilihan server di pemutar dan pindah ke server lain — posisi tontonanmu tidak hilang.',
+          'Ini langkah pertama yang paling sering langsung menyelesaikan masalah, karena kepadatan tiap server berbeda-beda sepanjang hari.',
+        ],
+      },
+      {
+        heading: 'Turunkan resolusi satu tingkat',
+        body: [
+          'Kalau jaringanmu yang sedang pelan, resolusi tinggi membuat video menunggu data terus-menerus. Turunkan dari 1080p ke 720p, atau ke 480p saat sinyal hanya satu-dua bar.',
+          'Di layar HP perbedaan 720p dan 480p tidak besar, tapi beda kelancarannya terasa sekali.',
+        ],
+      },
+      {
+        heading: 'Cek hal sederhana di jaringanmu',
+        body: [
+          'Pindah lebih dekat ke router bila memakai Wi-Fi, matikan unduhan besar di latar belakang, dan coba aktifkan mode pesawat beberapa detik lalu matikan lagi untuk menyegarkan koneksi seluler.',
+          'Kalau semua aplikasi lain juga lambat, masalahnya di jaringan, bukan di Nimexx.',
+        ],
+      },
+      {
+        heading: 'Jalan terakhir: unduh episodenya',
+        body: [
+          'Untuk episode yang memang ingin ditonton sampai habis, unduh saat koneksi sedang bagus lalu tonton offline dari Koleksi. Tidak ada buffering sama sekali karena file sudah ada di HP.',
+          'Kenapa buffering hanya di jam tertentu? Jam malam adalah jam sibuk internet rumahan dan seluler; ganti server atau turunkan resolusi biasanya cukup.',
+        ],
+      },
+    ],
+    cta: {
+      label: 'Download APK Android',
+      href: '/android/',
+      track: 'download_apk_click',
+    },
+  },
+  {
+    slug: 'cara-mengatasi-apk-gagal-install-android',
+    title: 'Cara mengatasi APK gagal install di Android',
+    seoTitle: 'APK Gagal Install di Android? Ini Penyebab dan Cara Mengatasinya — Nimexx',
+    description:
+      'Muncul pesan aplikasi tidak terpasang saat install APK? Cek izin sumber tidak dikenal, arsitektur ARM64, versi Android, dan ruang penyimpanan dengan panduan ini.',
+    category: 'Android',
+    readTime: '3 menit',
+    datePublished: '2026-12-25',
+    dateModified: '2026-12-25',
+    lead: 'Pesan “Aplikasi tidak terpasang” memang menyebalkan, apalagi kalau file sudah selesai diunduh. Penyebabnya hampir selalu salah satu dari empat hal di bawah ini.',
+    sections: [
+      {
+        heading: 'Izinkan instalasi dari sumber ini',
+        body: ['Android memblokir APK dari luar Play Store secara bawaan, jadi izinnya perlu dibuka sekali untuk aplikasi yang kamu pakai mengunduh.'],
+        steps: [
+          'Buka file APK yang sudah diunduh.',
+          'Saat dialog izin muncul, ketuk Pengaturan.',
+          'Aktifkan “Instal dari sumber ini” untuk browser atau File Manager yang kamu pakai.',
+          'Kembali ke file APK, lalu ketuk Instal.',
+        ],
+      },
+      {
+        heading: 'Pastikan HP kamu ARM64 dan Android 7.0+',
+        body: [
+          'Nimexx v1.0.0 dibuat untuk prosesor ARM64 (arm64-v8a) dengan Android 7.0 atau lebih baru — hampir semua HP keluaran 2017 ke atas sudah memenuhi.',
+          'Kalau HP sangat lama atau memakai prosesor 32-bit, instalasi akan ditolak meski file-nya benar. Cek di Pengaturan → Tentang ponsel.',
+        ],
+      },
+      {
+        heading: 'Ruang penyimpanan dan file yang rusak',
+        body: [
+          'APK Nimexx berukuran 40 MB, tapi Android butuh ruang kosong lebih besar dari itu untuk memasang. Kosongkan ruang bila penyimpanan hampir penuh.',
+          'Kalau unduhan terputus di tengah, file bisa rusak dan gagal dipasang — unduh ulang dari halaman resmi nimexx.biz.id, dan cocokkan checksum SHA-256 yang tercantum di halaman Android bila ingin memastikan file utuh.',
+        ],
+      },
+      {
+        heading: 'Masih gagal?',
+        body: [
+          'Hapus versi lama aplikasi yang sama bila ada, restart HP, lalu coba lagi.',
+          'Kalau tetap gagal, kirim tangkapan layar pesan error, model HP, dan versi Android kamu ke nimexx45@gmail.com agar penyebabnya cepat ketemu.',
+        ],
+      },
+    ],
+    cta: {
+      label: 'Buka halaman download Android',
+      href: '/android/',
+      track: 'download_apk_click',
+    },
+  },
+  {
+    slug: 'cara-nonton-anime-di-android-tv',
+    title: 'Cara nonton anime di Android TV dan Smart TV',
+    seoTitle: 'Cara Nonton Anime di Android TV dan Smart TV dari HP — Nimexx',
+    description:
+      'Pindahkan tontonan anime Sub Indo dari HP ke layar Android TV atau Smart TV memakai scan QR, Chromecast, atau Miracast, tanpa kabel dan tanpa ribet.',
+    category: 'Fitur',
+    readTime: '2 menit',
+    datePublished: '2026-12-25',
+    dateModified: '2026-12-25',
+    lead: 'Anime memang lebih enak di layar besar. Kamu tidak perlu memasang aplikasi tambahan di TV: episode di HP bisa dilanjutkan di Android TV atau Smart TV dalam jaringan Wi-Fi yang sama.',
+    sections: [
+      {
+        heading: 'Cara tercepat: scan kode QR',
+        body: ['Cara ini bekerja di Smart TV merek apa pun yang punya browser, dan juga di laptop atau PC.'],
+        steps: [
+          'Hubungkan HP dan TV ke jaringan Wi-Fi yang sama.',
+          'Buka episode anime di Nimexx, ketuk ikon Cast di pemutar.',
+          'Scan kode QR yang tampil, atau buka tautan lokalnya di browser TV.',
+          'Tayangan berpindah ke layar besar lengkap dengan subtitle Indonesia.',
+        ],
+      },
+      {
+        heading: 'Chromecast dan Miracast',
+        body: [
+          'TV dengan Chromecast bawaan, termasuk kebanyakan Android TV, akan muncul otomatis di daftar perangkat cast.',
+          'Untuk TV yang mendukung Miracast atau Smart View, aktifkan screen mirroring di TV lalu pilih TV tersebut dari menu cast di HP. Pastikan HP dan TV berada di Wi-Fi yang sama — ini penyebab kegagalan paling umum.',
+        ],
+      },
+      {
+        heading: 'Tips agar gambar tetap tajam dan lancar',
+        body: [
+          'Naikkan kualitas ke 720p atau 1080p setelah tersambung ke TV, karena layar besar memperlihatkan detail yang tidak terlihat di HP.',
+          'Kalau mulai buffering, turunkan resolusi satu tingkat atau ganti server dari pemutar. Duduk tidak terlalu jauh dari router juga membantu kestabilan.',
+        ],
+      },
+    ],
+    cta: {
+      label: 'Download APK Android',
+      href: '/android/',
+      track: 'download_apk_click',
+    },
+  },
 ];
