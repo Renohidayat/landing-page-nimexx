@@ -1,0 +1,187 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const title = 'Rekomendasi Anime Isekai Terbaik Sub Indo — Nimexx';
+const description = 'Daftar anime isekai terbaik yang wajib ditonton: Re:Zero, Mushoku Tensei, Sword Art Online, Overlord, KonoSuba, dan Slime, lengkap dengan alasan tiap judul layak masuk daftar tontonanmu.';
+const items = [
+  {
+    "name": "Re:Zero − Starting Life in Another World",
+    "search": "Re:Zero kara Hajimeru Isekai Seikatsu",
+    "cover": "/images/isekai/re-zero.jpg",
+    "meta": "Sejak 2016 · 3 musim",
+    "studio": "White Fox",
+    "genre": "Isekai · Drama · Psikologis",
+    "note": "Subaru terbangun di dunia lain tanpa kekuatan, kecuali satu: setiap mati, waktu berputar kembali. Isekai paling menyiksa sekaligus paling adiktif.",
+    "badge": "Wajib tonton"
+  },
+  {
+    "name": "Mushoku Tensei: Jobless Reincarnation",
+    "search": "Mushoku Tensei",
+    "cover": "/images/isekai/mushoku-tensei.jpg",
+    "meta": "Sejak 2021 · 2 musim",
+    "studio": "Studio Bind",
+    "genre": "Isekai · Drama · Fantasi",
+    "note": "Pria 34 tahun bereinkarnasi sebagai bayi di dunia sihir dan bertekad hidup serius kali ini. Standar emas isekai modern soal pembangunan dunia.",
+    "badge": "Standar emas"
+  },
+  {
+    "name": "Sword Art Online",
+    "search": "Sword Art Online",
+    "cover": "/images/isekai/sword-art-online.jpg",
+    "meta": "Sejak 2012 · banyak musim",
+    "studio": "A-1 Pictures",
+    "genre": "Isekai · Game · Aksi",
+    "note": "Pemain VRMMORPG terjebak di dalam game; mati di game berarti mati beneran. Pintu masuk isekai buat generasi 2010-an.",
+    "badge": "Klasik"
+  },
+  {
+    "name": "Overlord",
+    "search": "Overlord",
+    "cover": "/images/isekai/overlord.jpg",
+    "meta": "Sejak 2015 · 4 musim",
+    "studio": "Madhouse",
+    "genre": "Isekai · Dark fantasy",
+    "note": "Pemain terakhir game Yggdrasil terjebak sebagai raja tengkorak Ainz Ooal Gown. Isekai dari sudut pandang villain yang menaklukkan dunia.",
+    "badge": "Villain POV"
+  },
+  {
+    "name": "KonoSuba",
+    "search": "Kono Subarashii Sekai ni Shukufuku wo",
+    "cover": "/images/isekai/konosuba.jpg",
+    "meta": "Sejak 2016 · 3 musim",
+    "studio": "Studio Deen / Drive",
+    "genre": "Isekai · Komedi",
+    "note": "Kazuma mati konyol lalu bereinkarnasi dengan party paling tidak berguna sedunia lain. Isekai terlucu yang pernah dibuat.",
+    "badge": "Terlucu"
+  },
+  {
+    "name": "That Time I Got Reincarnated as a Slime",
+    "search": "Tensei shitara Slime Datta Ken",
+    "cover": "/images/isekai/slime.jpg",
+    "meta": "Sejak 2018 · 3 musim",
+    "studio": "8bit",
+    "genre": "Isekai · Fantasi · Kerajaan",
+    "note": "Bereinkarnasi jadi slime, Rimuru membangun negara monster dari nol. Isekai paling santai dan memuaskan buat maraton.",
+    "badge": "Buat maraton"
+  }
+];
+const faqs = [
+  {
+    "q": "Anime isekai apa yang cocok buat pemula?",
+    "a": "Mulai dari Sword Art Online atau Slime: premisnya gampang diikuti dan episodenya ringan. Kalau sudah siap yang lebih berat, naik ke Re:Zero atau Mushoku Tensei."
+  },
+  {
+    "q": "Isekai mana yang paling lucu?",
+    "a": "KonoSuba. Seluruh humornya lahir dari party yang tidak kompeten, dan musim ketiganya sudah tayang."
+  },
+  {
+    "q": "Di mana menontonnya dengan subtitle Indonesia?",
+    "a": "Platform resmi seperti Crunchyroll, Netflix, dan Bstation menyediakan sebagian judul ini. Di aplikasi Nimexx kamu bisa mengikuti katalog anime Sub Indo, menyimpan judul ke Koleksi, dan mengunduh episode untuk ditonton offline."
+  }
+];
+---
+
+<Base title={title} description={description} home={false} type="article" ogAlt="Rekomendasi anime isekai terbaik"
+  breadcrumbs={[{ name: 'Beranda', url: '/' }, { name: 'Anime Isekai', url: '/rekomendasi-anime-isekai/' }]}
+  article={{ headline: 'Rekomendasi anime isekai terbaik', description, datePublished: '2026-12-25', dateModified: '2026-12-25' }}>
+  <Nav />
+  <main class="mx-auto max-w-[1200px] px-5 pb-24 pt-28 md:px-10 md:pb-32 md:pt-36">
+    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-muted">
+      <a href="/" class="transition-colors hover:text-ink">Beranda</a><span aria-hidden="true">/</span>
+      <span class="text-ink/80">Anime Isekai</span>
+    </nav>
+    <header class="relative mt-8">
+      <span class="bubble bubble-tr hidden md:inline-flex" style="top: 8px; right: 24px;">6 judul pilihan</span>
+      <p class="eyebrow text-red">Rekomendasi genre · Sub Indo</p>
+      <h1 data-split data-split-now class="display mt-3 max-w-[14ch] text-[clamp(2.6rem,7vw,5.5rem)]">Anime isekai terbaik yang wajib ditonton</h1>
+      <p data-fade class="mt-6 max-w-[62ch] text-base leading-relaxed text-ink/80 md:text-lg">Terlempar ke dunia lain adalah fantasi paling populer di anime modern, tapi tidak semuanya layak waktu. Enam judul ini yang paling bertahan: ada yang menyiksa, ada yang lucu, ada yang membangun kerajaan dari nol.</p>
+      <div data-fade class="mt-8 flex flex-wrap gap-3">
+        <a href="/android/" data-track="download_apk_click" class="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper transition-transform hover:-translate-y-0.5">Download APK Android</a>
+        <a href="/anime-winter-2027/" class="rounded-full border border-ink/15 bg-paper px-6 py-3 text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5">Anime Winter 2027</a>
+      </div>
+    </header>
+    <section class="mt-16 md:mt-24" aria-labelledby="daftar-title">
+      <p class="eyebrow text-muted">Pilihan utama</p>
+      <h2 id="daftar-title" data-split class="display mt-3 text-[clamp(1.8rem,4vw,3rem)]">Enam isekai yang tidak pernah salah pilih</h2>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((item) => (
+          <article data-fade data-anime={item.name} data-search={item.search} class="lift group relative flex flex-col overflow-hidden rounded-3xl bg-paper transition-transform duration-300 hover:-translate-y-1.5">
+            <span class="bubble" style="top: 16px; right: 16px; z-index: 2;">{item.badge}</span>
+            <img src={item.cover} alt={`Cover resmi ${item.name}`} width="800" height="1000" loading="lazy" class="aspect-[4/5] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+            <div class="flex flex-1 flex-col p-6">
+              <p data-anime-date class="eyebrow text-red">{item.meta}</p>
+              <h3 class="display mt-3 text-2xl">{item.name}</h3>
+              <p class="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted">{item.studio} · {item.genre}</p>
+              <p data-anime-note class="mt-4 flex-1 text-sm leading-relaxed text-ink/75">{item.note}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="mt-16 md:mt-24" aria-labelledby="faq-title">
+      <p class="eyebrow text-muted">Tanya jawab</p>
+      <h2 id="faq-title" data-split class="display mt-3 text-[clamp(1.8rem,4vw,3rem)]">Yang sering ditanyakan</h2>
+      <div class="mt-8 divide-y divide-ink/10 rounded-3xl bg-paper px-6 lift">
+        {faqs.map((item) => (
+          <details class="group py-5">
+            <summary class="cursor-pointer list-none font-semibold text-ink marker:hidden">{item.q}</summary>
+            <p class="mt-3 max-w-[68ch] text-sm leading-relaxed text-ink/75">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+    <section data-fade class="relative mt-16 overflow-hidden rounded-[2rem] bg-ink px-6 py-12 text-paper md:mt-24 md:px-12">
+      <span class="bubble" style="top: 24px; right: 32px;">Gratis · Tanpa iklan</span>
+      <p class="eyebrow text-paper/60">Siapkan daftar tontonanmu</p>
+      <h2 class="display mt-3 max-w-[16ch] text-[clamp(2rem,5vw,3.6rem)]">Duduk santai, tenggelam dalam dunia anime</h2>
+      <p class="mt-4 max-w-[58ch] text-sm leading-relaxed text-paper/75 md:text-base">Unduh Nimexx untuk Android dan iOS: streaming Sub Indo sampai 1080p, skip intro otomatis, nobar bareng teman, cast ke TV, dan download episode untuk ditonton offline tanpa kuota.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/android/" data-track="download_apk_click" class="rounded-full bg-red px-6 py-3 text-sm font-semibold text-paper transition-transform hover:-translate-y-0.5">Download APK Android</a>
+        <a href="/ios/" data-track="open_ios_guide" class="rounded-full border border-paper/25 px-6 py-3 text-sm font-semibold text-paper transition-transform hover:-translate-y-0.5">Panduan iOS</a>
+      </div>
+    </section>
+    <p class="mt-10 text-xs leading-relaxed text-muted">Cover adalah key visual promosi resmi milik studio dan pemegang hak masing-masing. Sinopsis dan data judul diperbarui otomatis dari database Kitsu; ketersediaan judul di katalog aplikasi dapat berubah. Halaman ini adalah panduan rekomendasi, bukan halaman unduhan episode.</p>
+  </main>
+  <Footer />
+  <script is:inline>
+    // Auto-update sinopsis dari database Kitsu setiap halaman dibuka.
+    (async () => {
+      const cards = document.querySelectorAll('[data-anime]');
+      for (const card of cards) {
+        const name = card.getAttribute('data-search') || card.getAttribute('data-anime') || '';
+        try {
+          const res = await fetch('https://kitsu.io/api/edge/anime?filter[text]=' + encodeURIComponent(name) + '&page[limit]=5', { headers: { Accept: 'application/vnd.api+json' } });
+          if (!res.ok) continue;
+          const json = await res.json();
+          const norm = (t) => (t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+          const target = norm(name);
+          const hit = (json?.data ?? []).find((m) => {
+            const a = m.attributes || {};
+            return [a.canonicalTitle, a.titles?.en, a.titles?.en_jp].map(norm).some((t) => t && (target.includes(t) || t.includes(target)));
+          });
+          if (!hit) continue;
+          const a = hit.attributes || {};
+          const noteEl = card.querySelector('[data-anime-note]');
+          const raw = (a.synopsis || '').replace(/\s+/g, ' ').trim();
+          if (noteEl && raw && raw.length > 160) {
+            const short = raw.length > 320 ? raw.slice(0, 317).trimEnd() + '…' : raw;
+            const cacheKey = 'nimexx-synopsis-' + target;
+            let done = false;
+            try {
+              const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+              if (cached && Date.now() - cached.at < 7 * 24 * 3600 * 1000 && cached.src === short) { noteEl.textContent = cached.text; done = true; }
+            } catch {}
+            if (!done) {
+              fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(short) + '&langpair=en|id')
+                .then((r) => (r.ok ? r.json() : null))
+                .then((t) => { const text = t?.responseData?.translatedText; if (text && !/QUERY LENGTH LIMIT|INVALID/i.test(text)) { noteEl.textContent = text; try { localStorage.setItem(cacheKey, JSON.stringify({ at: Date.now(), src: short, text })); } catch {} } })
+                .catch(() => {});
+            }
+          }
+        } catch {}
+      }
+    })();
+  </script>
+</Base>
