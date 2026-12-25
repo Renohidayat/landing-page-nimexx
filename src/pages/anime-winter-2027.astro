@@ -10,6 +10,7 @@ const description =
 const highlights = [
   {
     name: 'THE ONE PIECE',
+    cover: '/images/winter-2027/the-one-piece.jpg',
     date: '4 Februari 2027',
     studio: 'WIT Studio',
     genre: 'Aksi · Petualangan',
@@ -18,6 +19,7 @@ const highlights = [
   },
   {
     name: 'Mashle: Magic and Muscles Season 3',
+    cover: '/images/winter-2027/mashle-s3.jpg',
     date: '9 Januari 2027 · 22.00 WIB',
     studio: 'A-1 Pictures',
     genre: 'Aksi · Komedi · Fantasi',
@@ -26,6 +28,7 @@ const highlights = [
   },
   {
     name: 'Shangri-La Frontier Season 3',
+    cover: '/images/winter-2027/shangri-la-s3.jpg',
     date: '10 Januari 2027 · 15.00 WIB',
     studio: 'C2C',
     genre: 'Aksi · Game · Fantasi',
@@ -34,6 +37,7 @@ const highlights = [
   },
   {
     name: 'Sakamoto Days Season 2',
+    cover: '/images/winter-2027/sakamoto-s2.jpg',
     date: '18 Januari 2027 · 22.00 WIB',
     studio: 'TMS Entertainment',
     genre: 'Aksi · Komedi',
@@ -42,6 +46,7 @@ const highlights = [
   },
   {
     name: 'One-Punch Man Season 3 Part 2',
+    cover: '/images/winter-2027/opm-s3.jpg',
     date: '9 Januari 2027 · 21.00 WIB',
     studio: 'J.C.Staff',
     genre: 'Aksi · Superhero',
@@ -50,6 +55,7 @@ const highlights = [
   },
   {
     name: 'The Guy She Was Interested In Wasn’t a Guy at All',
+    cover: '/images/winter-2027/guy-she-was.jpg',
     date: '8 Januari 2027 · 21.00 WIB',
     studio: 'CloverWorks',
     genre: 'Romansa · Musik · Sekolah',
@@ -158,14 +164,24 @@ const faqs = [
       <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {
           highlights.map((item) => (
-            <article data-fade class="lift group relative flex flex-col rounded-3xl bg-paper p-6 transition-transform duration-300 hover:-translate-y-1.5">
-              <span class="bubble" style="top: -12px; right: 20px;">{item.badge}</span>
-              <p class="eyebrow text-red">{item.date}</p>
+            <article data-fade data-anime={item.name} class="lift group relative flex flex-col overflow-hidden rounded-3xl bg-paper transition-transform duration-300 hover:-translate-y-1.5">
+              <span class="bubble" style="top: 16px; right: 16px; z-index: 2;">{item.badge}</span>
+              <img
+                src={item.cover}
+                alt={`Cover resmi ${item.name}`}
+                width="800"
+                height="1000"
+                loading="lazy"
+                class="aspect-[4/5] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              <div class="flex flex-1 flex-col p-6">
+              <p data-anime-date class="eyebrow text-red">{item.date}</p>
               <h3 class="display mt-3 text-2xl">{item.name}</h3>
               <p class="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                 {item.studio} · {item.genre}
               </p>
               <p class="mt-4 flex-1 text-sm leading-relaxed text-ink/75">{item.note}</p>
+              </div>
             </article>
           ))
         }
@@ -292,10 +308,50 @@ const faqs = [
     <p class="mt-10 text-xs leading-relaxed text-muted">
       Jadwal disusun dari pengumuman resmi Crunchyroll dan Netflix serta jadwal siaran
       Jepang per 25 Desember 2026; tanggal dapat berubah mengikuti pengumuman studio.
-      Judul dan nama studio adalah milik pemegang hak masing-masing. Halaman ini adalah
+      Cover adalah key visual promosi resmi milik studio dan pemegang hak masing-masing; judul dan nama studio adalah milik pemegang hak masing-masing. Halaman ini adalah
       panduan jadwal dan rekomendasi, bukan halaman unduhan episode.
     </p>
   </main>
 
   <Footer />
+  <script is:inline>
+    // Auto-update: ambil jadwal & cover terbaru dari AniList setiap halaman dibuka.
+    // Konten statis di atas tetap jadi cadangan SEO bila API tidak terjangkau.
+    (async () => {
+      const cards = document.querySelectorAll('[data-anime]');
+      if (!cards.length) return;
+      const query = `query { Page(page: 1, perPage: 50) { media(season: WINTER, seasonYear: 2027, type: ANIME, sort: POPULARITY_DESC) { title { romaji english } startDate { year month day } coverImage { extraLarge large } } } }`;
+      try {
+        const res = await fetch('https://graphql.anilist.co', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ query }),
+        });
+        if (!res.ok) return;
+        const json = await res.json();
+        const media = json?.data?.Page?.media ?? [];
+        const norm = (t) => (t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+        const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+        cards.forEach((card) => {
+          const name = norm(card.getAttribute('data-anime'));
+          const hit = media.find((m) => {
+            const en = norm(m.title?.english);
+            const ro = norm(m.title?.romaji);
+            return (en && (name.includes(en) || en.includes(name))) || (ro && name.includes(ro));
+          });
+          if (!hit) return;
+          const img = card.querySelector('img');
+          const cover = hit.coverImage?.extraLarge || hit.coverImage?.large;
+          if (img && cover) img.src = cover;
+          const sd = hit.startDate;
+          const dateEl = card.querySelector('[data-anime-date]');
+          if (dateEl && sd?.year && sd?.month && sd?.day) {
+            dateEl.textContent = `${sd.day} ${months[sd.month - 1]} ${sd.year}`;
+          }
+        });
+      } catch {
+        /* diam saja: konten statis tetap tampil */
+      }
+    })();
+  </script>
 </Base>
