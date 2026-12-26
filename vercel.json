@@ -18,7 +18,9 @@
     { "source": "/blog", "destination": "/", "statusCode": 301 },
     { "source": "/blog/", "destination": "/", "statusCode": 301 },
     { "source": "/blog/:path*", "destination": "/", "statusCode": 301 },
-    { "source": "/blog/:path*/", "destination": "/", "statusCode": 301 }
+    { "source": "/blog/:path*/", "destination": "/", "statusCode": 301 },
+    { "source": "/ig", "destination": "/?utm_source=instagram&utm_medium=social&utm_campaign=bio", "statusCode": 302 },
+    { "source": "/tt", "destination": "/?utm_source=tiktok&utm_medium=social&utm_campaign=bio", "statusCode": 302 }
   ],
   "headers": [
     {
