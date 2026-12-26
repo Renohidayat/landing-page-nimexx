@@ -7,8 +7,7 @@ const title = 'Semua Link Resmi Nimexx — Nimexx';
 const description = 'Download aplikasi Nimexx, gabung komunitas Discord dan WhatsApp, dan ikuti TikTok serta Instagram resmi Nimexx.';
 
 const links = [
-  { label: 'Download Aplikasi Android', sub: 'APK gratis, tanpa iklan', href: '/android/', track: 'download_apk_click' },
-  { label: 'Download Aplikasi iOS', sub: 'Panduan install via Scarlet', href: '/ios/', track: 'open_ios_guide' },
+  { label: 'Download Aplikasi Android & iOS', sub: 'Gratis, tanpa iklan', href: '/', track: 'download_apk_click' },
   { label: 'Komunitas Discord', sub: 'Ngobrol anime dan nobar bareng', href: 'https://discord.gg/2UfcvtUXkd' },
   { label: 'Grup WhatsApp', sub: 'Komunitas anime Nimexx', href: 'https://chat.whatsapp.com/KAFxLOeZnb91C2fMaieGFB' },
   { label: 'Channel WhatsApp', sub: 'Info anime dan update aplikasi', href: 'https://whatsapp.com/channel/0029VbDwfrcEwEjyESyh3f2i' },
@@ -37,13 +36,13 @@ const links = [
           data-track={link.track}
           class:list={[
             'lift flex items-center justify-between rounded-2xl border px-5 py-4 transition-colors',
-            i < 2 ? 'border-ink bg-ink text-paper hover:bg-red hover:border-red' : 'border-ink/10 bg-paper hover:border-red',
+            i < 1 ? 'border-ink bg-ink text-paper hover:bg-red hover:border-red' : 'border-ink/10 bg-paper hover:border-red',
           ]}
           data-fade
         >
           <span>
             <span class="block font-semibold">{link.label}</span>
-            <span class:list={['block text-sm', i < 2 ? 'text-paper/70' : 'text-muted']}>{link.sub}</span>
+            <span class:list={['block text-sm', i < 1 ? 'text-paper/70' : 'text-muted']}>{link.sub}</span>
           </span>
           <span aria-hidden="true" class="text-xl">→</span>
         </a>
