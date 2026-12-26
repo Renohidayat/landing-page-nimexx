@@ -23,7 +23,7 @@
     { "source": "/tt", "destination": "/?utm_source=tiktok&utm_medium=social&utm_campaign=bio", "statusCode": 302 },
     { "source": "/discord", "destination": "https://discord.gg/2UfcvtUXkd", "statusCode": 302 },
     { "source": "/wa", "destination": "https://whatsapp.com/channel/0029VbDwfrcEwEjyESyh3f2i", "statusCode": 302 },
-    { "source": "/grup", "destination": "https://chat.whatsapp.com/KAFxLOeZnb91C2fMaieGFB", "statusCode": 302 },
+    { "source": "/grup", "destination": "https://chat.whatsapp.com/KAFxLOeZnb91C2fMaieGFB", "statusCode": 302 }
     
   ],
   "headers": [
