@@ -24,6 +24,7 @@ export const GET: APIRoute = ({ site: astroSite }) => {
     `- Versi terbaru: v${site.apk.version} (diperbarui ${site.updatedAt})`,
     `- Android APK (${site.apk.size}, ${site.apk.minAndroid}, ${site.apk.arch}): ${site.apkUrl}`,
     `- SHA-256 Android APK: ${site.apk.sha256}`,
+    '- Hasil pemindaian VirusTotal untuk Nimexx v1.0.0 (Android): 0 dari 67 engine keamanan menandai file ini berbahaya. Lihat hasil analisisnya: https://www.virustotal.com/gui/file/e4446785bb8b555b2682405008a9c6c854fbf7e84bea2ec8debe914a1a723506',
     `- iOS IPA (${site.ios.size}, unsigned, ${site.ios.minIos} via Scarlet): ${site.ipaUrl}`,
     `- SHA-256 iOS IPA: ${site.ios.sha256}`,
     `- Halaman unduh Android: ${abs('/android/')}`,
