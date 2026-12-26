@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const title = 'Semua Link Resmi Nimexx — Nimexx';
+const description = 'Download aplikasi Nimexx, gabung komunitas Discord dan WhatsApp, dan ikuti TikTok serta Instagram resmi Nimexx.';
+
+const links = [
+  { label: 'Download Aplikasi Android', sub: 'APK gratis, tanpa iklan', href: '/android/', track: 'download_apk_click' },
+  { label: 'Download Aplikasi iOS', sub: 'Panduan install via Scarlet', href: '/ios/', track: 'open_ios_guide' },
+  { label: 'Komunitas Discord', sub: 'Ngobrol anime dan nobar bareng', href: 'https://discord.gg/2UfcvtUXkd' },
+  { label: 'Grup WhatsApp', sub: 'Komunitas anime Nimexx', href: 'https://chat.whatsapp.com/KAFxLOeZnb91C2fMaieGFB' },
+  { label: 'Channel WhatsApp', sub: 'Info anime dan update aplikasi', href: 'https://whatsapp.com/channel/0029VbDwfrcEwEjyESyh3f2i' },
+  { label: 'TikTok', sub: '@nimexx.officiall', href: 'https://www.tiktok.com/@nimexx.officiall' },
+  { label: 'Instagram', sub: '@nimexx.official', href: 'https://www.instagram.com/nimexx.official' },
+  { label: 'Anime Winter 2027', sub: 'Jadwal tayang Januari sampai Maret', href: '/anime-winter-2027/' },
+  { label: 'Rekomendasi Anime Isekai', sub: 'Pilihan buat mulai maraton', href: '/rekomendasi-anime-isekai/' },
+  { label: 'Rekomendasi Anime Romance', sub: 'Yang manis sampai yang bikin nangis', href: '/rekomendasi-anime-romance/' },
+];
+---
+
+<Base title={title} description={description}>
+  <Nav />
+  <main class="mx-auto w-full max-w-2xl px-5 pb-24 pt-16 sm:pt-24">
+    <p class="eyebrow" data-fade>Semua link resmi</p>
+    <h1 class="display mt-3 text-5xl sm:text-6xl" data-split>Nimexx, satu pintu.</h1>
+    <p class="mt-5 text-base leading-relaxed text-muted" data-fade>
+      Nonton anime sub Indo tanpa iklan. Download aplikasinya, gabung komunitasnya, atau ikuti info anime terbarunya dari sini.
+    </p>
+    <div class="mt-10 flex flex-col gap-3">
+      {links.map((link, i) => (
+        <a
+          href={link.href}
+          target={link.href.startsWith('http') ? '_blank' : undefined}
+          rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+          data-track={link.track}
+          class:list={[
+            'lift flex items-center justify-between rounded-2xl border px-5 py-4 transition-colors',
+            i < 2 ? 'border-ink bg-ink text-paper hover:bg-red hover:border-red' : 'border-ink/10 bg-paper hover:border-red',
+          ]}
+          data-fade
+        >
+          <span>
+            <span class="block font-semibold">{link.label}</span>
+            <span class:list={['block text-sm', i < 2 ? 'text-paper/70' : 'text-muted']}>{link.sub}</span>
+          </span>
+          <span aria-hidden="true" class="text-xl">→</span>
+        </a>
+      ))}
+    </div>
+  </main>
+  <Footer />
+</Base>
