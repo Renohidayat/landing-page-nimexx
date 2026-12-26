@@ -46,10 +46,12 @@ export const GET: APIRoute = ({ site: astroSite }) => {
     `- [Tentang Nimexx](${abs('/tentang/')}): Informasi resmi, platform yang didukung, dan kanal distribusi asli.`,
     `- [Kebijakan Privasi](${abs('/privasi/')}): Kebijakan pengelolaan data di nimexx.biz.id.`,
     `- [Disclaimer & Hak Cipta](${abs('/disclaimer/')}): Pernyataan layanan pihak ketiga dan prosedur laporan hak cipta.`,
+    `- [Keamanan Aplikasi](${abs('/keamanan/')}): Cara verifikasi file (SHA-256 dan VirusTotal), izin aplikasi, data yang dipakai, dan laporan masalah keamanan.`,
     '- [Anime Winter 2027](https://nimexx.biz.id/anime-winter-2027/): Daftar anime musim Winter 2027.',
     '- [Rekomendasi Anime Isekai](https://nimexx.biz.id/rekomendasi-anime-isekai/): Rekomendasi anime isekai pilihan.',
     '- [Rekomendasi Anime Romance](https://nimexx.biz.id/rekomendasi-anime-romance/): Rekomendasi anime romance pilihan.',
     '',
+    
     '## Panduan Lengkap',
     '',
     ...guides.map((g) => `- [${g.title}](${abs(`/panduan/${g.slug}/`)}): ${g.description}`),
